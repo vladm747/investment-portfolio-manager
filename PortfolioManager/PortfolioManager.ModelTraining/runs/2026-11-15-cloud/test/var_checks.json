@@ -1,0 +1,2518 @@
+{
+ "run": "2026-11-15-cloud",
+ "test_start": "2000-01-01",
+ "dates": 318,
+ "non_overlapping_dates": 106,
+ "bootstrap_reps": 9999,
+ "crisis_years": [
+  2001,
+  2002,
+  2008,
+  2009,
+  2020,
+  2022
+ ],
+ "model": {
+  "breach_rate": 0.050721641453410155,
+  "bootstrap_95": {
+   "6": [
+    0.0441472682186657,
+    0.05782354470846097
+   ],
+   "12": [
+    0.04373182419090896,
+    0.0582302426622241
+   ],
+   "24": [
+    0.04418253784127854,
+    0.058050179094721106
+   ]
+  },
+  "non_overlapping_rate": 0.04851935740950464,
+  "pooled_kupiec_p": 2.4478037707886813e-08,
+  "pooled_christoffersen_p": 0.0,
+  "stocks": 100,
+  "rate_by_stock": {
+   "min": 0.04003194569232305,
+   "p10": 0.04510831586303284,
+   "median": 0.0508136168513527,
+   "p90": 0.05760032865264697,
+   "max": 0.06088909304343388
+  },
+  "stocks_rate_4_to_6": 99,
+  "kupiec_rejected_5pct": 40,
+  "christoffersen_rejected_5pct": 95,
+  "per_stock": [
+   {
+    "asset": "AAPL",
+    "rate_all": 0.047519,
+    "rate_non_overlapping": 0.042228,
+    "days": 6678,
+    "kupiec_p": 0.002783,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "ABT",
+    "rate_all": 0.048468,
+    "rate_non_overlapping": 0.045822,
+    "days": 6678,
+    "kupiec_p": 0.112298,
+    "christoffersen_p": 3.2e-05
+   },
+   {
+    "asset": "ADBE",
+    "rate_all": 0.051862,
+    "rate_non_overlapping": 0.05316,
+    "days": 6678,
+    "kupiec_p": 0.240718,
+    "christoffersen_p": 0.000387
+   },
+   {
+    "asset": "AEP",
+    "rate_all": 0.050963,
+    "rate_non_overlapping": 0.049117,
+    "days": 6678,
+    "kupiec_p": 0.739737,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AIG",
+    "rate_all": 0.059449,
+    "rate_non_overlapping": 0.056454,
+    "days": 6678,
+    "kupiec_p": 0.017637,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AMAT",
+    "rate_all": 0.058201,
+    "rate_non_overlapping": 0.054957,
+    "days": 6678,
+    "kupiec_p": 0.067168,
+    "christoffersen_p": 0.002709
+   },
+   {
+    "asset": "AMD",
+    "rate_all": 0.059699,
+    "rate_non_overlapping": 0.056304,
+    "days": 6678,
+    "kupiec_p": 0.02039,
+    "christoffersen_p": 0.000415
+   },
+   {
+    "asset": "AMGN",
+    "rate_all": 0.046221,
+    "rate_non_overlapping": 0.041779,
+    "days": 6678,
+    "kupiec_p": 0.001532,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "APD",
+    "rate_all": 0.048967,
+    "rate_non_overlapping": 0.044924,
+    "days": 6678,
+    "kupiec_p": 0.052954,
+    "christoffersen_p": 0.000593
+   },
+   {
+    "asset": "AXP",
+    "rate_all": 0.055605,
+    "rate_non_overlapping": 0.053759,
+    "days": 6678,
+    "kupiec_p": 0.163595,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BA",
+    "rate_all": 0.050414,
+    "rate_non_overlapping": 0.050165,
+    "days": 6678,
+    "kupiec_p": 0.950778,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BAC",
+    "rate_all": 0.054557,
+    "rate_non_overlapping": 0.053609,
+    "days": 6678,
+    "kupiec_p": 0.180836,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BBY",
+    "rate_all": 0.05321,
+    "rate_non_overlapping": 0.055855,
+    "days": 6678,
+    "kupiec_p": 0.031032,
+    "christoffersen_p": 0.000297
+   },
+   {
+    "asset": "BMY",
+    "rate_all": 0.045123,
+    "rate_non_overlapping": 0.041479,
+    "days": 6678,
+    "kupiec_p": 0.00101,
+    "christoffersen_p": 4e-06
+   },
+   {
+    "asset": "C",
+    "rate_all": 0.057752,
+    "rate_non_overlapping": 0.057802,
+    "days": 6678,
+    "kupiec_p": 0.004269,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CAT",
+    "rate_all": 0.051363,
+    "rate_non_overlapping": 0.046122,
+    "days": 6678,
+    "kupiec_p": 0.140848,
+    "christoffersen_p": 0.001371
+   },
+   {
+    "asset": "CL",
+    "rate_all": 0.043925,
+    "rate_non_overlapping": 0.041479,
+    "days": 6678,
+    "kupiec_p": 0.00101,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CMCSA",
+    "rate_all": 0.050314,
+    "rate_non_overlapping": 0.047769,
+    "days": 6678,
+    "kupiec_p": 0.399449,
+    "christoffersen_p": 0.003948
+   },
+   {
+    "asset": "COP",
+    "rate_all": 0.056155,
+    "rate_non_overlapping": 0.05286,
+    "days": 6678,
+    "kupiec_p": 0.287801,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CSCO",
+    "rate_all": 0.051662,
+    "rate_non_overlapping": 0.049117,
+    "days": 6678,
+    "kupiec_p": 0.739737,
+    "christoffersen_p": 1.4e-05
+   },
+   {
+    "asset": "CVX",
+    "rate_all": 0.054008,
+    "rate_non_overlapping": 0.050314,
+    "days": 6678,
+    "kupiec_p": 0.906232,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "D",
+    "rate_all": 0.050864,
+    "rate_non_overlapping": 0.049266,
+    "days": 6678,
+    "kupiec_p": 0.782729,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DE",
+    "rate_all": 0.048418,
+    "rate_non_overlapping": 0.048518,
+    "days": 6678,
+    "kupiec_p": 0.576506,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "DIS",
+    "rate_all": 0.048168,
+    "rate_non_overlapping": 0.043127,
+    "days": 6678,
+    "kupiec_p": 0.008374,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "DUK",
+    "rate_all": 0.050564,
+    "rate_non_overlapping": 0.049266,
+    "days": 6678,
+    "kupiec_p": 0.782729,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DVN",
+    "rate_all": 0.059998,
+    "rate_non_overlapping": 0.058251,
+    "days": 6678,
+    "kupiec_p": 0.002542,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ECL",
+    "rate_all": 0.050814,
+    "rate_non_overlapping": 0.048068,
+    "days": 6678,
+    "kupiec_p": 0.466128,
+    "christoffersen_p": 0.000479
+   },
+   {
+    "asset": "ED",
+    "rate_all": 0.047369,
+    "rate_non_overlapping": 0.046122,
+    "days": 6678,
+    "kupiec_p": 0.140848,
+    "christoffersen_p": 1.6e-05
+   },
+   {
+    "asset": "EMR",
+    "rate_all": 0.054707,
+    "rate_non_overlapping": 0.049117,
+    "days": 6678,
+    "kupiec_p": 0.739737,
+    "christoffersen_p": 0.000201
+   },
+   {
+    "asset": "EOG",
+    "rate_all": 0.054408,
+    "rate_non_overlapping": 0.052411,
+    "days": 6678,
+    "kupiec_p": 0.369597,
+    "christoffersen_p": 0.004144
+   },
+   {
+    "asset": "ETR",
+    "rate_all": 0.049117,
+    "rate_non_overlapping": 0.047919,
+    "days": 6678,
+    "kupiec_p": 0.43206,
+    "christoffersen_p": 3e-05
+   },
+   {
+    "asset": "F",
+    "rate_all": 0.056304,
+    "rate_non_overlapping": 0.052261,
+    "days": 6678,
+    "kupiec_p": 0.399852,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "FRT",
+    "rate_all": 0.050814,
+    "rate_non_overlapping": 0.049865,
+    "days": 6678,
+    "kupiec_p": 0.959681,
+    "christoffersen_p": 0.000155
+   },
+   {
+    "asset": "GD",
+    "rate_all": 0.045273,
+    "rate_non_overlapping": 0.042827,
+    "days": 6678,
+    "kupiec_p": 0.00588,
+    "christoffersen_p": 4.4e-05
+   },
+   {
+    "asset": "GE",
+    "rate_all": 0.05276,
+    "rate_non_overlapping": 0.048967,
+    "days": 6678,
+    "kupiec_p": 0.697504,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "GIS",
+    "rate_all": 0.045672,
+    "rate_non_overlapping": 0.042677,
+    "days": 6678,
+    "kupiec_p": 0.004902,
+    "christoffersen_p": 0.100842
+   },
+   {
+    "asset": "HAL",
+    "rate_all": 0.057752,
+    "rate_non_overlapping": 0.056754,
+    "days": 6678,
+    "kupiec_p": 0.013097,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HD",
+    "rate_all": 0.05276,
+    "rate_non_overlapping": 0.052111,
+    "days": 6678,
+    "kupiec_p": 0.431579,
+    "christoffersen_p": 3.2e-05
+   },
+   {
+    "asset": "HON",
+    "rate_all": 0.050814,
+    "rate_non_overlapping": 0.048967,
+    "days": 6678,
+    "kupiec_p": 0.697504,
+    "christoffersen_p": 2e-06
+   },
+   {
+    "asset": "HST",
+    "rate_all": 0.057583,
+    "rate_non_overlapping": 0.055406,
+    "days": 6678,
+    "kupiec_p": 0.046172,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HSY",
+    "rate_all": 0.041479,
+    "rate_non_overlapping": 0.038485,
+    "days": 6678,
+    "kupiec_p": 7e-06,
+    "christoffersen_p": 0.001236
+   },
+   {
+    "asset": "IBM",
+    "rate_all": 0.050414,
+    "rate_non_overlapping": 0.046271,
+    "days": 6678,
+    "kupiec_p": 0.157047,
+    "christoffersen_p": 7e-06
+   },
+   {
+    "asset": "INTC",
+    "rate_all": 0.054607,
+    "rate_non_overlapping": 0.051512,
+    "days": 6678,
+    "kupiec_p": 0.572472,
+    "christoffersen_p": 0.004712
+   },
+   {
+    "asset": "IP",
+    "rate_all": 0.057902,
+    "rate_non_overlapping": 0.055256,
+    "days": 6678,
+    "kupiec_p": 0.052448,
+    "christoffersen_p": 7e-06
+   },
+   {
+    "asset": "JNJ",
+    "rate_all": 0.040032,
+    "rate_non_overlapping": 0.038035,
+    "days": 6678,
+    "kupiec_p": 3e-06,
+    "christoffersen_p": 4.3e-05
+   },
+   {
+    "asset": "JPM",
+    "rate_all": 0.055605,
+    "rate_non_overlapping": 0.054358,
+    "days": 6678,
+    "kupiec_p": 0.106919,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "KIM",
+    "rate_all": 0.058301,
+    "rate_non_overlapping": 0.056903,
+    "days": 6678,
+    "kupiec_p": 0.011244,
+    "christoffersen_p": 2e-06
+   },
+   {
+    "asset": "KMB",
+    "rate_all": 0.044974,
+    "rate_non_overlapping": 0.042528,
+    "days": 6678,
+    "kupiec_p": 0.004073,
+    "christoffersen_p": 0.000592
+   },
+   {
+    "asset": "KO",
+    "rate_all": 0.04118,
+    "rate_non_overlapping": 0.038634,
+    "days": 6678,
+    "kupiec_p": 9e-06,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "LLY",
+    "rate_all": 0.044874,
+    "rate_non_overlapping": 0.040881,
+    "days": 6678,
+    "kupiec_p": 0.000421,
+    "christoffersen_p": 7e-06
+   },
+   {
+    "asset": "LMT",
+    "rate_all": 0.044624,
+    "rate_non_overlapping": 0.042977,
+    "days": 6678,
+    "kupiec_p": 0.007029,
+    "christoffersen_p": 6e-06
+   },
+   {
+    "asset": "LOW",
+    "rate_all": 0.048268,
+    "rate_non_overlapping": 0.046571,
+    "days": 6678,
+    "kupiec_p": 0.19356,
+    "christoffersen_p": 0.000836
+   },
+   {
+    "asset": "MCD",
+    "rate_all": 0.043726,
+    "rate_non_overlapping": 0.042228,
+    "days": 6678,
+    "kupiec_p": 0.002783,
+    "christoffersen_p": 2.6e-05
+   },
+   {
+    "asset": "MDT",
+    "rate_all": 0.049017,
+    "rate_non_overlapping": 0.048218,
+    "days": 6678,
+    "kupiec_p": 0.501601,
+    "christoffersen_p": 0.000534
+   },
+   {
+    "asset": "MMM",
+    "rate_all": 0.045173,
+    "rate_non_overlapping": 0.04133,
+    "days": 6678,
+    "kupiec_p": 0.000816,
+    "christoffersen_p": 0.000606
+   },
+   {
+    "asset": "MO",
+    "rate_all": 0.045223,
+    "rate_non_overlapping": 0.044474,
+    "days": 6678,
+    "kupiec_p": 0.034876,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MRK",
+    "rate_all": 0.04732,
+    "rate_non_overlapping": 0.044325,
+    "days": 6678,
+    "kupiec_p": 0.030153,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MSFT",
+    "rate_all": 0.051463,
+    "rate_non_overlapping": 0.04702,
+    "days": 6678,
+    "kupiec_p": 0.259268,
+    "christoffersen_p": 0.000507
+   },
+   {
+    "asset": "NEE",
+    "rate_all": 0.049865,
+    "rate_non_overlapping": 0.047919,
+    "days": 6678,
+    "kupiec_p": 0.43206,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "NEM",
+    "rate_all": 0.055456,
+    "rate_non_overlapping": 0.052261,
+    "days": 6678,
+    "kupiec_p": 0.399852,
+    "christoffersen_p": 0.013534
+   },
+   {
+    "asset": "NKE",
+    "rate_all": 0.045473,
+    "rate_non_overlapping": 0.046271,
+    "days": 6678,
+    "kupiec_p": 0.157047,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "NUE",
+    "rate_all": 0.055456,
+    "rate_non_overlapping": 0.053908,
+    "days": 6678,
+    "kupiec_p": 0.147635,
+    "christoffersen_p": 0.000297
+   },
+   {
+    "asset": "NYT",
+    "rate_all": 0.048068,
+    "rate_non_overlapping": 0.044325,
+    "days": 6678,
+    "kupiec_p": 0.030153,
+    "christoffersen_p": 0.109512
+   },
+   {
+    "asset": "OMC",
+    "rate_all": 0.051562,
+    "rate_non_overlapping": 0.048667,
+    "days": 6678,
+    "kupiec_p": 0.61578,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ORCL",
+    "rate_all": 0.051962,
+    "rate_non_overlapping": 0.053309,
+    "days": 6678,
+    "kupiec_p": 0.219357,
+    "christoffersen_p": 0.000199
+   },
+   {
+    "asset": "OXY",
+    "rate_all": 0.05875,
+    "rate_non_overlapping": 0.056005,
+    "days": 6678,
+    "kupiec_p": 0.027046,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PEG",
+    "rate_all": 0.053259,
+    "rate_non_overlapping": 0.051063,
+    "days": 6678,
+    "kupiec_p": 0.691131,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PEP",
+    "rate_all": 0.045822,
+    "rate_non_overlapping": 0.042977,
+    "days": 6678,
+    "kupiec_p": 0.007029,
+    "christoffersen_p": 0.000133
+   },
+   {
+    "asset": "PFE",
+    "rate_all": 0.047619,
+    "rate_non_overlapping": 0.044175,
+    "days": 6678,
+    "kupiec_p": 0.025985,
+    "christoffersen_p": 0.000137
+   },
+   {
+    "asset": "PG",
+    "rate_all": 0.040681,
+    "rate_non_overlapping": 0.039533,
+    "days": 6678,
+    "kupiec_p": 4.8e-05,
+    "christoffersen_p": 0.005734
+   },
+   {
+    "asset": "PNC",
+    "rate_all": 0.054657,
+    "rate_non_overlapping": 0.05316,
+    "days": 6678,
+    "kupiec_p": 0.240718,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PPG",
+    "rate_all": 0.052511,
+    "rate_non_overlapping": 0.051063,
+    "days": 6678,
+    "kupiec_p": 0.691131,
+    "christoffersen_p": 0.00039
+   },
+   {
+    "asset": "PSA",
+    "rate_all": 0.048817,
+    "rate_non_overlapping": 0.04702,
+    "days": 6678,
+    "kupiec_p": 0.259268,
+    "christoffersen_p": 0.002474
+   },
+   {
+    "asset": "QCOM",
+    "rate_all": 0.052361,
+    "rate_non_overlapping": 0.047619,
+    "days": 6678,
+    "kupiec_p": 0.368336,
+    "christoffersen_p": 0.000343
+   },
+   {
+    "asset": "ROST",
+    "rate_all": 0.046321,
+    "rate_non_overlapping": 0.04717,
+    "days": 6678,
+    "kupiec_p": 0.284212,
+    "christoffersen_p": 0.000244
+   },
+   {
+    "asset": "RRC",
+    "rate_all": 0.060889,
+    "rate_non_overlapping": 0.06044,
+    "days": 6552,
+    "kupiec_p": 0.00017,
+    "christoffersen_p": 0.139556
+   },
+   {
+    "asset": "SBUX",
+    "rate_all": 0.04687,
+    "rate_non_overlapping": 0.042677,
+    "days": 6678,
+    "kupiec_p": 0.004902,
+    "christoffersen_p": 0.000268
+   },
+   {
+    "asset": "SCHW",
+    "rate_all": 0.053809,
+    "rate_non_overlapping": 0.050464,
+    "days": 6678,
+    "kupiec_p": 0.86202,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SHW",
+    "rate_all": 0.045523,
+    "rate_non_overlapping": 0.043127,
+    "days": 6678,
+    "kupiec_p": 0.008374,
+    "christoffersen_p": 5.7e-05
+   },
+   {
+    "asset": "SLB",
+    "rate_all": 0.056704,
+    "rate_non_overlapping": 0.054058,
+    "days": 6678,
+    "kupiec_p": 0.132907,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SO",
+    "rate_all": 0.046321,
+    "rate_non_overlapping": 0.044175,
+    "days": 6678,
+    "kupiec_p": 0.025985,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SPG",
+    "rate_all": 0.052461,
+    "rate_non_overlapping": 0.051812,
+    "days": 6678,
+    "kupiec_p": 0.499323,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "T",
+    "rate_all": 0.046221,
+    "rate_non_overlapping": 0.043726,
+    "days": 6678,
+    "kupiec_p": 0.016312,
+    "christoffersen_p": 2e-06
+   },
+   {
+    "asset": "TGT",
+    "rate_all": 0.051463,
+    "rate_non_overlapping": 0.053309,
+    "days": 6678,
+    "kupiec_p": 0.219357,
+    "christoffersen_p": 0.343989
+   },
+   {
+    "asset": "TJX",
+    "rate_all": 0.04702,
+    "rate_non_overlapping": 0.046421,
+    "days": 6678,
+    "kupiec_p": 0.174601,
+    "christoffersen_p": 0.328875
+   },
+   {
+    "asset": "TMO",
+    "rate_all": 0.049416,
+    "rate_non_overlapping": 0.044924,
+    "days": 6678,
+    "kupiec_p": 0.052954,
+    "christoffersen_p": 0.003003
+   },
+   {
+    "asset": "TRV",
+    "rate_all": 0.048018,
+    "rate_non_overlapping": 0.045223,
+    "days": 6678,
+    "kupiec_p": 0.06887,
+    "christoffersen_p": 5e-05
+   },
+   {
+    "asset": "TXN",
+    "rate_all": 0.05271,
+    "rate_non_overlapping": 0.048817,
+    "days": 6678,
+    "kupiec_p": 0.656147,
+    "christoffersen_p": 0.025943
+   },
+   {
+    "asset": "UDR",
+    "rate_all": 0.053857,
+    "rate_non_overlapping": 0.051282,
+    "days": 6552,
+    "kupiec_p": 0.635325,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "UNH",
+    "rate_all": 0.045972,
+    "rate_non_overlapping": 0.043576,
+    "days": 6678,
+    "kupiec_p": 0.013876,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "UNP",
+    "rate_all": 0.04697,
+    "rate_non_overlapping": 0.042977,
+    "days": 6678,
+    "kupiec_p": 0.007029,
+    "christoffersen_p": 0.001899
+   },
+   {
+    "asset": "USB",
+    "rate_all": 0.054058,
+    "rate_non_overlapping": 0.055106,
+    "days": 6678,
+    "kupiec_p": 0.059428,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "VMC",
+    "rate_all": 0.055156,
+    "rate_non_overlapping": 0.050913,
+    "days": 6678,
+    "kupiec_p": 0.732713,
+    "christoffersen_p": 4e-06
+   },
+   {
+    "asset": "VNO",
+    "rate_all": 0.055855,
+    "rate_non_overlapping": 0.055855,
+    "days": 6678,
+    "kupiec_p": 0.031032,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "VZ",
+    "rate_all": 0.045523,
+    "rate_non_overlapping": 0.043127,
+    "days": 6678,
+    "kupiec_p": 0.008374,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "WELL",
+    "rate_all": 0.052226,
+    "rate_non_overlapping": 0.049566,
+    "days": 6678,
+    "kupiec_p": 0.870478,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WFC",
+    "rate_all": 0.053709,
+    "rate_non_overlapping": 0.05316,
+    "days": 6678,
+    "kupiec_p": 0.240718,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WMT",
+    "rate_all": 0.044125,
+    "rate_non_overlapping": 0.043127,
+    "days": 6678,
+    "kupiec_p": 0.008374,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "XEL",
+    "rate_all": 0.050265,
+    "rate_non_overlapping": 0.050314,
+    "days": 6678,
+    "kupiec_p": 0.906232,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "XOM",
+    "rate_all": 0.054907,
+    "rate_non_overlapping": 0.050614,
+    "days": 6678,
+    "kupiec_p": 0.818278,
+    "christoffersen_p": 0.000121
+   }
+  ],
+  "crisis_rate": 0.058939667335216
+ },
+ "hist252": {
+  "breach_rate": 0.05788609364081062,
+  "bootstrap_95": {
+   "6": [
+    0.0489685534591195,
+    0.06752213736647698
+   ],
+   "12": [
+    0.048505116302286114,
+    0.06787236697614055
+   ],
+   "24": [
+    0.0497638514525307,
+    0.06749096535888989
+   ]
+  },
+  "non_overlapping_rate": 0.057911051212938006,
+  "pooled_kupiec_p": 0.0,
+  "pooled_christoffersen_p": 0.0,
+  "stocks": 100,
+  "rate_by_stock": {
+   "min": 0.05221124089048618,
+   "p10": 0.05535589497853649,
+   "median": 0.05785165219127483,
+   "p90": 0.06009783368273935,
+   "max": 0.06289308176100629
+  },
+  "stocks_rate_4_to_6": 89,
+  "kupiec_rejected_5pct": 90,
+  "christoffersen_rejected_5pct": 99,
+  "per_stock": [
+   {
+    "asset": "AAPL",
+    "rate_all": 0.054557,
+    "rate_non_overlapping": 0.054058,
+    "days": 6678,
+    "kupiec_p": 0.132907,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ABT",
+    "rate_all": 0.059299,
+    "rate_non_overlapping": 0.05885,
+    "days": 6678,
+    "kupiec_p": 0.00123,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "ADBE",
+    "rate_all": 0.057602,
+    "rate_non_overlapping": 0.05855,
+    "days": 6678,
+    "kupiec_p": 0.001777,
+    "christoffersen_p": 2.3e-05
+   },
+   {
+    "asset": "AEP",
+    "rate_all": 0.059898,
+    "rate_non_overlapping": 0.059898,
+    "days": 6678,
+    "kupiec_p": 0.000313,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AIG",
+    "rate_all": 0.062045,
+    "rate_non_overlapping": 0.061545,
+    "days": 6678,
+    "kupiec_p": 2.9e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AMAT",
+    "rate_all": 0.059149,
+    "rate_non_overlapping": 0.059449,
+    "days": 6678,
+    "kupiec_p": 0.000571,
+    "christoffersen_p": 2.4e-05
+   },
+   {
+    "asset": "AMD",
+    "rate_all": 0.059299,
+    "rate_non_overlapping": 0.059149,
+    "days": 6678,
+    "kupiec_p": 0.000842,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "AMGN",
+    "rate_all": 0.052211,
+    "rate_non_overlapping": 0.053609,
+    "days": 6678,
+    "kupiec_p": 0.180836,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "APD",
+    "rate_all": 0.056803,
+    "rate_non_overlapping": 0.056903,
+    "days": 6678,
+    "kupiec_p": 0.011244,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AXP",
+    "rate_all": 0.059798,
+    "rate_non_overlapping": 0.059898,
+    "days": 6678,
+    "kupiec_p": 0.000313,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BA",
+    "rate_all": 0.057852,
+    "rate_non_overlapping": 0.058101,
+    "days": 6678,
+    "kupiec_p": 0.003029,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BAC",
+    "rate_all": 0.059898,
+    "rate_non_overlapping": 0.060048,
+    "days": 6678,
+    "kupiec_p": 0.000255,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BBY",
+    "rate_all": 0.054108,
+    "rate_non_overlapping": 0.053609,
+    "days": 6678,
+    "kupiec_p": 0.180836,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BMY",
+    "rate_all": 0.057502,
+    "rate_non_overlapping": 0.058401,
+    "days": 6678,
+    "kupiec_p": 0.002128,
+    "christoffersen_p": 2e-06
+   },
+   {
+    "asset": "C",
+    "rate_all": 0.061645,
+    "rate_non_overlapping": 0.060647,
+    "days": 6678,
+    "kupiec_p": 0.000109,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CAT",
+    "rate_all": 0.060547,
+    "rate_non_overlapping": 0.060946,
+    "days": 6678,
+    "kupiec_p": 7.1e-05,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "CL",
+    "rate_all": 0.055955,
+    "rate_non_overlapping": 0.056754,
+    "days": 6678,
+    "kupiec_p": 0.013097,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CMCSA",
+    "rate_all": 0.058051,
+    "rate_non_overlapping": 0.05885,
+    "days": 6678,
+    "kupiec_p": 0.00123,
+    "christoffersen_p": 0.00031
+   },
+   {
+    "asset": "COP",
+    "rate_all": 0.059249,
+    "rate_non_overlapping": 0.05885,
+    "days": 6678,
+    "kupiec_p": 0.00123,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CSCO",
+    "rate_all": 0.059649,
+    "rate_non_overlapping": 0.058401,
+    "days": 6678,
+    "kupiec_p": 0.002128,
+    "christoffersen_p": 2e-06
+   },
+   {
+    "asset": "CVX",
+    "rate_all": 0.059199,
+    "rate_non_overlapping": 0.060347,
+    "days": 6678,
+    "kupiec_p": 0.000168,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "D",
+    "rate_all": 0.056803,
+    "rate_non_overlapping": 0.056155,
+    "days": 6678,
+    "kupiec_p": 0.023513,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DE",
+    "rate_all": 0.057852,
+    "rate_non_overlapping": 0.059748,
+    "days": 6678,
+    "kupiec_p": 0.000384,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DIS",
+    "rate_all": 0.0589,
+    "rate_non_overlapping": 0.05855,
+    "days": 6678,
+    "kupiec_p": 0.001777,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DUK",
+    "rate_all": 0.059299,
+    "rate_non_overlapping": 0.05855,
+    "days": 6678,
+    "kupiec_p": 0.001777,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DVN",
+    "rate_all": 0.062893,
+    "rate_non_overlapping": 0.061396,
+    "days": 6678,
+    "kupiec_p": 3.6e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ECL",
+    "rate_all": 0.057802,
+    "rate_non_overlapping": 0.057502,
+    "days": 6678,
+    "kupiec_p": 0.005955,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ED",
+    "rate_all": 0.055356,
+    "rate_non_overlapping": 0.053609,
+    "days": 6678,
+    "kupiec_p": 0.180836,
+    "christoffersen_p": 9e-06
+   },
+   {
+    "asset": "EMR",
+    "rate_all": 0.058351,
+    "rate_non_overlapping": 0.05855,
+    "days": 6678,
+    "kupiec_p": 0.001777,
+    "christoffersen_p": 2e-06
+   },
+   {
+    "asset": "EOG",
+    "rate_all": 0.056554,
+    "rate_non_overlapping": 0.056155,
+    "days": 6678,
+    "kupiec_p": 0.023513,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ETR",
+    "rate_all": 0.056504,
+    "rate_non_overlapping": 0.056155,
+    "days": 6678,
+    "kupiec_p": 0.023513,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "F",
+    "rate_all": 0.059299,
+    "rate_non_overlapping": 0.059599,
+    "days": 6678,
+    "kupiec_p": 0.000469,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "FRT",
+    "rate_all": 0.057303,
+    "rate_non_overlapping": 0.057502,
+    "days": 6678,
+    "kupiec_p": 0.005955,
+    "christoffersen_p": 9e-06
+   },
+   {
+    "asset": "GD",
+    "rate_all": 0.056704,
+    "rate_non_overlapping": 0.055406,
+    "days": 6678,
+    "kupiec_p": 0.046172,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "GE",
+    "rate_all": 0.059748,
+    "rate_non_overlapping": 0.060797,
+    "days": 6678,
+    "kupiec_p": 8.8e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "GIS",
+    "rate_all": 0.057402,
+    "rate_non_overlapping": 0.057203,
+    "days": 6678,
+    "kupiec_p": 0.008224,
+    "christoffersen_p": 0.030019
+   },
+   {
+    "asset": "HAL",
+    "rate_all": 0.057502,
+    "rate_non_overlapping": 0.057951,
+    "days": 6678,
+    "kupiec_p": 0.003601,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HD",
+    "rate_all": 0.0589,
+    "rate_non_overlapping": 0.059,
+    "days": 6678,
+    "kupiec_p": 0.001019,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HON",
+    "rate_all": 0.059649,
+    "rate_non_overlapping": 0.061096,
+    "days": 6678,
+    "kupiec_p": 5.7e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HST",
+    "rate_all": 0.060647,
+    "rate_non_overlapping": 0.060497,
+    "days": 6678,
+    "kupiec_p": 0.000136,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HSY",
+    "rate_all": 0.056953,
+    "rate_non_overlapping": 0.056604,
+    "days": 6678,
+    "kupiec_p": 0.015218,
+    "christoffersen_p": 0.022507
+   },
+   {
+    "asset": "IBM",
+    "rate_all": 0.059199,
+    "rate_non_overlapping": 0.059149,
+    "days": 6678,
+    "kupiec_p": 0.000842,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "INTC",
+    "rate_all": 0.061645,
+    "rate_non_overlapping": 0.061396,
+    "days": 6678,
+    "kupiec_p": 3.6e-05,
+    "christoffersen_p": 0.000971
+   },
+   {
+    "asset": "IP",
+    "rate_all": 0.05905,
+    "rate_non_overlapping": 0.059149,
+    "days": 6678,
+    "kupiec_p": 0.000842,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "JNJ",
+    "rate_all": 0.055056,
+    "rate_non_overlapping": 0.055256,
+    "days": 6678,
+    "kupiec_p": 0.052448,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "JPM",
+    "rate_all": 0.060547,
+    "rate_non_overlapping": 0.061695,
+    "days": 6678,
+    "kupiec_p": 2.3e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "KIM",
+    "rate_all": 0.062244,
+    "rate_non_overlapping": 0.062444,
+    "days": 6678,
+    "kupiec_p": 7e-06,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "KMB",
+    "rate_all": 0.056254,
+    "rate_non_overlapping": 0.057652,
+    "days": 6678,
+    "kupiec_p": 0.005048,
+    "christoffersen_p": 0.012873
+   },
+   {
+    "asset": "KO",
+    "rate_all": 0.056853,
+    "rate_non_overlapping": 0.055855,
+    "days": 6678,
+    "kupiec_p": 0.031032,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "LLY",
+    "rate_all": 0.055506,
+    "rate_non_overlapping": 0.053609,
+    "days": 6678,
+    "kupiec_p": 0.180836,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "LMT",
+    "rate_all": 0.054557,
+    "rate_non_overlapping": 0.053908,
+    "days": 6678,
+    "kupiec_p": 0.147635,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "LOW",
+    "rate_all": 0.057702,
+    "rate_non_overlapping": 0.057502,
+    "days": 6678,
+    "kupiec_p": 0.005955,
+    "christoffersen_p": 2.2e-05
+   },
+   {
+    "asset": "MCD",
+    "rate_all": 0.055955,
+    "rate_non_overlapping": 0.055855,
+    "days": 6678,
+    "kupiec_p": 0.031032,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MDT",
+    "rate_all": 0.056155,
+    "rate_non_overlapping": 0.056155,
+    "days": 6678,
+    "kupiec_p": 0.023513,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MMM",
+    "rate_all": 0.055855,
+    "rate_non_overlapping": 0.054957,
+    "days": 6678,
+    "kupiec_p": 0.067168,
+    "christoffersen_p": 2e-06
+   },
+   {
+    "asset": "MO",
+    "rate_all": 0.056903,
+    "rate_non_overlapping": 0.058101,
+    "days": 6678,
+    "kupiec_p": 0.003029,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MRK",
+    "rate_all": 0.056853,
+    "rate_non_overlapping": 0.056754,
+    "days": 6678,
+    "kupiec_p": 0.013097,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MSFT",
+    "rate_all": 0.056754,
+    "rate_non_overlapping": 0.056604,
+    "days": 6678,
+    "kupiec_p": 0.015218,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "NEE",
+    "rate_all": 0.059499,
+    "rate_non_overlapping": 0.059149,
+    "days": 6678,
+    "kupiec_p": 0.000842,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "NEM",
+    "rate_all": 0.056404,
+    "rate_non_overlapping": 0.056155,
+    "days": 6678,
+    "kupiec_p": 0.023513,
+    "christoffersen_p": 0.017989
+   },
+   {
+    "asset": "NKE",
+    "rate_all": 0.060048,
+    "rate_non_overlapping": 0.061096,
+    "days": 6678,
+    "kupiec_p": 5.7e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "NUE",
+    "rate_all": 0.058401,
+    "rate_non_overlapping": 0.059149,
+    "days": 6678,
+    "kupiec_p": 0.000842,
+    "christoffersen_p": 8.4e-05
+   },
+   {
+    "asset": "NYT",
+    "rate_all": 0.058301,
+    "rate_non_overlapping": 0.057951,
+    "days": 6678,
+    "kupiec_p": 0.003601,
+    "christoffersen_p": 0.001319
+   },
+   {
+    "asset": "OMC",
+    "rate_all": 0.058301,
+    "rate_non_overlapping": 0.059149,
+    "days": 6678,
+    "kupiec_p": 0.000842,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ORCL",
+    "rate_all": 0.059149,
+    "rate_non_overlapping": 0.059748,
+    "days": 6678,
+    "kupiec_p": 0.000384,
+    "christoffersen_p": 0.000599
+   },
+   {
+    "asset": "OXY",
+    "rate_all": 0.0586,
+    "rate_non_overlapping": 0.057802,
+    "days": 6678,
+    "kupiec_p": 0.004269,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PEG",
+    "rate_all": 0.057852,
+    "rate_non_overlapping": 0.057053,
+    "days": 6678,
+    "kupiec_p": 0.009628,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PEP",
+    "rate_all": 0.058151,
+    "rate_non_overlapping": 0.057203,
+    "days": 6678,
+    "kupiec_p": 0.008224,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PFE",
+    "rate_all": 0.056953,
+    "rate_non_overlapping": 0.056155,
+    "days": 6678,
+    "kupiec_p": 0.023513,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "PG",
+    "rate_all": 0.055955,
+    "rate_non_overlapping": 0.055705,
+    "days": 6678,
+    "kupiec_p": 0.035516,
+    "christoffersen_p": 5.5e-05
+   },
+   {
+    "asset": "PNC",
+    "rate_all": 0.057702,
+    "rate_non_overlapping": 0.057353,
+    "days": 6678,
+    "kupiec_p": 0.007007,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PPG",
+    "rate_all": 0.0591,
+    "rate_non_overlapping": 0.059748,
+    "days": 6678,
+    "kupiec_p": 0.000384,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PSA",
+    "rate_all": 0.060797,
+    "rate_non_overlapping": 0.060946,
+    "days": 6678,
+    "kupiec_p": 7.1e-05,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "QCOM",
+    "rate_all": 0.056304,
+    "rate_non_overlapping": 0.056304,
+    "days": 6678,
+    "kupiec_p": 0.02039,
+    "christoffersen_p": 0.000196
+   },
+   {
+    "asset": "ROST",
+    "rate_all": 0.053509,
+    "rate_non_overlapping": 0.05316,
+    "days": 6678,
+    "kupiec_p": 0.240718,
+    "christoffersen_p": 0.001689
+   },
+   {
+    "asset": "RRC",
+    "rate_all": 0.056055,
+    "rate_non_overlapping": 0.056005,
+    "days": 6678,
+    "kupiec_p": 0.027046,
+    "christoffersen_p": 0.005127
+   },
+   {
+    "asset": "SBUX",
+    "rate_all": 0.05855,
+    "rate_non_overlapping": 0.059449,
+    "days": 6678,
+    "kupiec_p": 0.000571,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "SCHW",
+    "rate_all": 0.055805,
+    "rate_non_overlapping": 0.055855,
+    "days": 6678,
+    "kupiec_p": 0.031032,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SHW",
+    "rate_all": 0.05885,
+    "rate_non_overlapping": 0.059449,
+    "days": 6678,
+    "kupiec_p": 0.000571,
+    "christoffersen_p": 5.3e-05
+   },
+   {
+    "asset": "SLB",
+    "rate_all": 0.05905,
+    "rate_non_overlapping": 0.058101,
+    "days": 6678,
+    "kupiec_p": 0.003029,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SO",
+    "rate_all": 0.056654,
+    "rate_non_overlapping": 0.056454,
+    "days": 6678,
+    "kupiec_p": 0.017637,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "SPG",
+    "rate_all": 0.059599,
+    "rate_non_overlapping": 0.059748,
+    "days": 6678,
+    "kupiec_p": 0.000384,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "T",
+    "rate_all": 0.057702,
+    "rate_non_overlapping": 0.057802,
+    "days": 6678,
+    "kupiec_p": 0.004269,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "TGT",
+    "rate_all": 0.058351,
+    "rate_non_overlapping": 0.059449,
+    "days": 6678,
+    "kupiec_p": 0.000571,
+    "christoffersen_p": 0.011053
+   },
+   {
+    "asset": "TJX",
+    "rate_all": 0.053858,
+    "rate_non_overlapping": 0.053459,
+    "days": 6678,
+    "kupiec_p": 0.199409,
+    "christoffersen_p": 0.108039
+   },
+   {
+    "asset": "TMO",
+    "rate_all": 0.055705,
+    "rate_non_overlapping": 0.057053,
+    "days": 6678,
+    "kupiec_p": 0.009628,
+    "christoffersen_p": 3.4e-05
+   },
+   {
+    "asset": "TRV",
+    "rate_all": 0.054757,
+    "rate_non_overlapping": 0.055406,
+    "days": 6678,
+    "kupiec_p": 0.046172,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "TXN",
+    "rate_all": 0.057353,
+    "rate_non_overlapping": 0.056903,
+    "days": 6678,
+    "kupiec_p": 0.011244,
+    "christoffersen_p": 0.00249
+   },
+   {
+    "asset": "UDR",
+    "rate_all": 0.059249,
+    "rate_non_overlapping": 0.060048,
+    "days": 6678,
+    "kupiec_p": 0.000255,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "UNH",
+    "rate_all": 0.055306,
+    "rate_non_overlapping": 0.056005,
+    "days": 6678,
+    "kupiec_p": 0.027046,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "UNP",
+    "rate_all": 0.055356,
+    "rate_non_overlapping": 0.056304,
+    "days": 6678,
+    "kupiec_p": 0.02039,
+    "christoffersen_p": 1.7e-05
+   },
+   {
+    "asset": "USB",
+    "rate_all": 0.061945,
+    "rate_non_overlapping": 0.061995,
+    "days": 6678,
+    "kupiec_p": 1.4e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "VMC",
+    "rate_all": 0.05895,
+    "rate_non_overlapping": 0.058251,
+    "days": 6678,
+    "kupiec_p": 0.002542,
+    "christoffersen_p": 8e-06
+   },
+   {
+    "asset": "VNO",
+    "rate_all": 0.05875,
+    "rate_non_overlapping": 0.057652,
+    "days": 6678,
+    "kupiec_p": 0.005048,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "VZ",
+    "rate_all": 0.055556,
+    "rate_non_overlapping": 0.055556,
+    "days": 6678,
+    "kupiec_p": 0.040546,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WELL",
+    "rate_all": 0.05895,
+    "rate_non_overlapping": 0.05855,
+    "days": 6678,
+    "kupiec_p": 0.001777,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WFC",
+    "rate_all": 0.059199,
+    "rate_non_overlapping": 0.059898,
+    "days": 6678,
+    "kupiec_p": 0.000313,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WMT",
+    "rate_all": 0.057103,
+    "rate_non_overlapping": 0.057203,
+    "days": 6678,
+    "kupiec_p": 0.008224,
+    "christoffersen_p": 0.000388
+   },
+   {
+    "asset": "XEL",
+    "rate_all": 0.05855,
+    "rate_non_overlapping": 0.058401,
+    "days": 6678,
+    "kupiec_p": 0.002128,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "XOM",
+    "rate_all": 0.056554,
+    "rate_non_overlapping": 0.057353,
+    "days": 6678,
+    "kupiec_p": 0.007007,
+    "christoffersen_p": 0.0
+   }
+  ],
+  "crisis_rate": 0.07069304717192042
+ },
+ "system": {
+  "breach_rate": 0.037215234102026554,
+  "bootstrap_95": {
+   "6": [
+    0.02805425776180493,
+    0.04767243186582807
+   ],
+   "12": [
+    0.026340121792951983,
+    0.05002638015373863
+   ],
+   "24": [
+    0.02477443346311271,
+    0.05147087451332734
+   ]
+  },
+  "non_overlapping_rate": 0.037526205450733756,
+  "pooled_kupiec_p": 0.0,
+  "pooled_christoffersen_p": 0.0,
+  "stocks": 100,
+  "rate_by_stock": {
+   "min": 0.01771987621044225,
+   "p10": 0.022491764001197963,
+   "median": 0.03681241888789059,
+   "p90": 0.05301487471298794,
+   "max": 0.06473994209843266
+  },
+  "stocks_rate_4_to_6": 36,
+  "kupiec_rejected_5pct": 83,
+  "christoffersen_rejected_5pct": 97,
+  "per_stock": [
+   {
+    "asset": "AAPL",
+    "rate_all": 0.018069,
+    "rate_non_overlapping": 0.017969,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.001669
+   },
+   {
+    "asset": "ABT",
+    "rate_all": 0.02915,
+    "rate_non_overlapping": 0.0295,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ADBE",
+    "rate_all": 0.022562,
+    "rate_non_overlapping": 0.022761,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 4.6e-05
+   },
+   {
+    "asset": "AEP",
+    "rate_all": 0.046072,
+    "rate_non_overlapping": 0.04687,
+    "days": 6678,
+    "kupiec_p": 0.23586,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AIG",
+    "rate_all": 0.043027,
+    "rate_non_overlapping": 0.043726,
+    "days": 6678,
+    "kupiec_p": 0.016312,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AMAT",
+    "rate_all": 0.030348,
+    "rate_non_overlapping": 0.030249,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.001572
+   },
+   {
+    "asset": "AMD",
+    "rate_all": 0.03524,
+    "rate_non_overlapping": 0.03519,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.00082
+   },
+   {
+    "asset": "AMGN",
+    "rate_all": 0.021863,
+    "rate_non_overlapping": 0.022462,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 3.5e-05
+   },
+   {
+    "asset": "APD",
+    "rate_all": 0.036987,
+    "rate_non_overlapping": 0.037736,
+    "days": 6678,
+    "kupiec_p": 2e-06,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "AXP",
+    "rate_all": 0.041679,
+    "rate_non_overlapping": 0.042078,
+    "days": 6678,
+    "kupiec_p": 0.002289,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BA",
+    "rate_all": 0.050015,
+    "rate_non_overlapping": 0.050764,
+    "days": 6678,
+    "kupiec_p": 0.775134,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BAC",
+    "rate_all": 0.035939,
+    "rate_non_overlapping": 0.035789,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "BBY",
+    "rate_all": 0.020515,
+    "rate_non_overlapping": 0.020665,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.010155
+   },
+   {
+    "asset": "BMY",
+    "rate_all": 0.035689,
+    "rate_non_overlapping": 0.035789,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "C",
+    "rate_all": 0.036638,
+    "rate_non_overlapping": 0.036837,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CAT",
+    "rate_all": 0.044175,
+    "rate_non_overlapping": 0.044325,
+    "days": 6678,
+    "kupiec_p": 0.030153,
+    "christoffersen_p": 0.000901
+   },
+   {
+    "asset": "CL",
+    "rate_all": 0.026106,
+    "rate_non_overlapping": 0.026954,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CMCSA",
+    "rate_all": 0.022661,
+    "rate_non_overlapping": 0.023211,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.039433
+   },
+   {
+    "asset": "COP",
+    "rate_all": 0.055905,
+    "rate_non_overlapping": 0.056304,
+    "days": 6678,
+    "kupiec_p": 0.02039,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "CSCO",
+    "rate_all": 0.024359,
+    "rate_non_overlapping": 0.024259,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 9e-06
+   },
+   {
+    "asset": "CVX",
+    "rate_all": 0.051912,
+    "rate_non_overlapping": 0.052411,
+    "days": 6678,
+    "kupiec_p": 0.369597,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "D",
+    "rate_all": 0.057103,
+    "rate_non_overlapping": 0.057502,
+    "days": 6678,
+    "kupiec_p": 0.005955,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DE",
+    "rate_all": 0.039533,
+    "rate_non_overlapping": 0.040132,
+    "days": 6678,
+    "kupiec_p": 0.00013,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DIS",
+    "rate_all": 0.037037,
+    "rate_non_overlapping": 0.037436,
+    "days": 6678,
+    "kupiec_p": 1e-06,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DUK",
+    "rate_all": 0.044624,
+    "rate_non_overlapping": 0.045373,
+    "days": 6678,
+    "kupiec_p": 0.078179,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "DVN",
+    "rate_all": 0.055755,
+    "rate_non_overlapping": 0.056005,
+    "days": 6678,
+    "kupiec_p": 0.027046,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ECL",
+    "rate_all": 0.035939,
+    "rate_non_overlapping": 0.036388,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "ED",
+    "rate_all": 0.042428,
+    "rate_non_overlapping": 0.042677,
+    "days": 6678,
+    "kupiec_p": 0.004902,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "EMR",
+    "rate_all": 0.052461,
+    "rate_non_overlapping": 0.05286,
+    "days": 6678,
+    "kupiec_p": 0.287801,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "EOG",
+    "rate_all": 0.041679,
+    "rate_non_overlapping": 0.041779,
+    "days": 6678,
+    "kupiec_p": 0.001532,
+    "christoffersen_p": 1.7e-05
+   },
+   {
+    "asset": "ETR",
+    "rate_all": 0.044924,
+    "rate_non_overlapping": 0.045822,
+    "days": 6678,
+    "kupiec_p": 0.112298,
+    "christoffersen_p": 3.2e-05
+   },
+   {
+    "asset": "F",
+    "rate_all": 0.048268,
+    "rate_non_overlapping": 0.048518,
+    "days": 6678,
+    "kupiec_p": 0.576506,
+    "christoffersen_p": 5.1e-05
+   },
+   {
+    "asset": "FRT",
+    "rate_all": 0.043875,
+    "rate_non_overlapping": 0.044025,
+    "days": 6678,
+    "kupiec_p": 0.022322,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "GD",
+    "rate_all": 0.032345,
+    "rate_non_overlapping": 0.032794,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 3e-06
+   },
+   {
+    "asset": "GE",
+    "rate_all": 0.059748,
+    "rate_non_overlapping": 0.059748,
+    "days": 6678,
+    "kupiec_p": 0.000384,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "GIS",
+    "rate_all": 0.042877,
+    "rate_non_overlapping": 0.042378,
+    "days": 6678,
+    "kupiec_p": 0.003373,
+    "christoffersen_p": 0.013289
+   },
+   {
+    "asset": "HAL",
+    "rate_all": 0.041579,
+    "rate_non_overlapping": 0.041929,
+    "days": 6678,
+    "kupiec_p": 0.001876,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HD",
+    "rate_all": 0.031746,
+    "rate_non_overlapping": 0.032345,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HON",
+    "rate_all": 0.032545,
+    "rate_non_overlapping": 0.033243,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HST",
+    "rate_all": 0.032195,
+    "rate_non_overlapping": 0.032046,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "HSY",
+    "rate_all": 0.032645,
+    "rate_non_overlapping": 0.033094,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.000162
+   },
+   {
+    "asset": "IBM",
+    "rate_all": 0.033493,
+    "rate_non_overlapping": 0.033693,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 8.5e-05
+   },
+   {
+    "asset": "INTC",
+    "rate_all": 0.039932,
+    "rate_non_overlapping": 0.039832,
+    "days": 6678,
+    "kupiec_p": 7.9e-05,
+    "christoffersen_p": 0.000507
+   },
+   {
+    "asset": "IP",
+    "rate_all": 0.046721,
+    "rate_non_overlapping": 0.04717,
+    "days": 6678,
+    "kupiec_p": 0.284212,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "JNJ",
+    "rate_all": 0.025606,
+    "rate_non_overlapping": 0.025756,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "JPM",
+    "rate_all": 0.033493,
+    "rate_non_overlapping": 0.033842,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "KIM",
+    "rate_all": 0.059948,
+    "rate_non_overlapping": 0.059898,
+    "days": 6678,
+    "kupiec_p": 0.000313,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "KMB",
+    "rate_all": 0.026006,
+    "rate_non_overlapping": 0.026505,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "KO",
+    "rate_all": 0.026655,
+    "rate_non_overlapping": 0.027254,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "LLY",
+    "rate_all": 0.030149,
+    "rate_non_overlapping": 0.030249,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "LMT",
+    "rate_all": 0.027952,
+    "rate_non_overlapping": 0.028002,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "LOW",
+    "rate_all": 0.026205,
+    "rate_non_overlapping": 0.026505,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 8.1e-05
+   },
+   {
+    "asset": "MCD",
+    "rate_all": 0.025057,
+    "rate_non_overlapping": 0.025606,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MDT",
+    "rate_all": 0.024259,
+    "rate_non_overlapping": 0.024708,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.00098
+   },
+   {
+    "asset": "MMM",
+    "rate_all": 0.044325,
+    "rate_non_overlapping": 0.044924,
+    "days": 6678,
+    "kupiec_p": 0.052954,
+    "christoffersen_p": 0.000248
+   },
+   {
+    "asset": "MO",
+    "rate_all": 0.02965,
+    "rate_non_overlapping": 0.029949,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MRK",
+    "rate_all": 0.032944,
+    "rate_non_overlapping": 0.033543,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "MSFT",
+    "rate_all": 0.030249,
+    "rate_non_overlapping": 0.030698,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 1.9e-05
+   },
+   {
+    "asset": "NEE",
+    "rate_all": 0.05276,
+    "rate_non_overlapping": 0.053459,
+    "days": 6678,
+    "kupiec_p": 0.199409,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "NEM",
+    "rate_all": 0.037686,
+    "rate_non_overlapping": 0.037886,
+    "days": 6678,
+    "kupiec_p": 2e-06,
+    "christoffersen_p": 0.091307
+   },
+   {
+    "asset": "NKE",
+    "rate_all": 0.027254,
+    "rate_non_overlapping": 0.027703,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 1.6e-05
+   },
+   {
+    "asset": "NUE",
+    "rate_all": 0.045073,
+    "rate_non_overlapping": 0.045672,
+    "days": 6678,
+    "kupiec_p": 0.099828,
+    "christoffersen_p": 0.000413
+   },
+   {
+    "asset": "NYT",
+    "rate_all": 0.044774,
+    "rate_non_overlapping": 0.044774,
+    "days": 6678,
+    "kupiec_p": 0.046217,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "OMC",
+    "rate_all": 0.040032,
+    "rate_non_overlapping": 0.040282,
+    "days": 6678,
+    "kupiec_p": 0.000166,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "ORCL",
+    "rate_all": 0.019367,
+    "rate_non_overlapping": 0.019018,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "OXY",
+    "rate_all": 0.060397,
+    "rate_non_overlapping": 0.060497,
+    "days": 6678,
+    "kupiec_p": 0.000136,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PEG",
+    "rate_all": 0.055306,
+    "rate_non_overlapping": 0.055556,
+    "days": 6678,
+    "kupiec_p": 0.040546,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PEP",
+    "rate_all": 0.021713,
+    "rate_non_overlapping": 0.022013,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 4e-06
+   },
+   {
+    "asset": "PFE",
+    "rate_all": 0.030398,
+    "rate_non_overlapping": 0.030848,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PG",
+    "rate_all": 0.027054,
+    "rate_non_overlapping": 0.027553,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 1.4e-05
+   },
+   {
+    "asset": "PNC",
+    "rate_all": 0.037985,
+    "rate_non_overlapping": 0.038335,
+    "days": 6678,
+    "kupiec_p": 5e-06,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "PPG",
+    "rate_all": 0.045622,
+    "rate_non_overlapping": 0.046271,
+    "days": 6678,
+    "kupiec_p": 0.157047,
+    "christoffersen_p": 0.000112
+   },
+   {
+    "asset": "PSA",
+    "rate_all": 0.040481,
+    "rate_non_overlapping": 0.040581,
+    "days": 6678,
+    "kupiec_p": 0.000266,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "QCOM",
+    "rate_all": 0.021314,
+    "rate_non_overlapping": 0.021114,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.000952
+   },
+   {
+    "asset": "ROST",
+    "rate_all": 0.01777,
+    "rate_non_overlapping": 0.018119,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.001866
+   },
+   {
+    "asset": "RRC",
+    "rate_all": 0.025007,
+    "rate_non_overlapping": 0.025157,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.092028
+   },
+   {
+    "asset": "SBUX",
+    "rate_all": 0.019617,
+    "rate_non_overlapping": 0.019766,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SCHW",
+    "rate_all": 0.024708,
+    "rate_non_overlapping": 0.024708,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SHW",
+    "rate_all": 0.034242,
+    "rate_non_overlapping": 0.034891,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.101652
+   },
+   {
+    "asset": "SLB",
+    "rate_all": 0.052461,
+    "rate_non_overlapping": 0.05271,
+    "days": 6678,
+    "kupiec_p": 0.313568,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SO",
+    "rate_all": 0.039483,
+    "rate_non_overlapping": 0.039832,
+    "days": 6678,
+    "kupiec_p": 7.9e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "SPG",
+    "rate_all": 0.052061,
+    "rate_non_overlapping": 0.051962,
+    "days": 6678,
+    "kupiec_p": 0.464749,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "T",
+    "rate_all": 0.037836,
+    "rate_non_overlapping": 0.038185,
+    "days": 6678,
+    "kupiec_p": 4e-06,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "TGT",
+    "rate_all": 0.037886,
+    "rate_non_overlapping": 0.038185,
+    "days": 6678,
+    "kupiec_p": 4e-06,
+    "christoffersen_p": 5e-06
+   },
+   {
+    "asset": "TJX",
+    "rate_all": 0.018369,
+    "rate_non_overlapping": 0.018568,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.002452
+   },
+   {
+    "asset": "TMO",
+    "rate_all": 0.03549,
+    "rate_non_overlapping": 0.036089,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 2.3e-05
+   },
+   {
+    "asset": "TRV",
+    "rate_all": 0.038584,
+    "rate_non_overlapping": 0.039233,
+    "days": 6678,
+    "kupiec_p": 2.8e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "TXN",
+    "rate_all": 0.027952,
+    "rate_non_overlapping": 0.028302,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 7e-06
+   },
+   {
+    "asset": "UDR",
+    "rate_all": 0.045473,
+    "rate_non_overlapping": 0.045523,
+    "days": 6678,
+    "kupiec_p": 0.088476,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "UNH",
+    "rate_all": 0.01772,
+    "rate_non_overlapping": 0.017969,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "UNP",
+    "rate_all": 0.046371,
+    "rate_non_overlapping": 0.04687,
+    "days": 6678,
+    "kupiec_p": 0.23586,
+    "christoffersen_p": 1e-06
+   },
+   {
+    "asset": "USB",
+    "rate_all": 0.038834,
+    "rate_non_overlapping": 0.039383,
+    "days": 6678,
+    "kupiec_p": 3.7e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "VMC",
+    "rate_all": 0.06474,
+    "rate_non_overlapping": 0.065139,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "VNO",
+    "rate_all": 0.059499,
+    "rate_non_overlapping": 0.059149,
+    "days": 6678,
+    "kupiec_p": 0.000842,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "VZ",
+    "rate_all": 0.033493,
+    "rate_non_overlapping": 0.033543,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WELL",
+    "rate_all": 0.05266,
+    "rate_non_overlapping": 0.05286,
+    "days": 6678,
+    "kupiec_p": 0.287801,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WFC",
+    "rate_all": 0.039034,
+    "rate_non_overlapping": 0.039533,
+    "days": 6678,
+    "kupiec_p": 4.8e-05,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "WMT",
+    "rate_all": 0.022562,
+    "rate_non_overlapping": 0.022911,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "XEL",
+    "rate_all": 0.036188,
+    "rate_non_overlapping": 0.036388,
+    "days": 6678,
+    "kupiec_p": 0.0,
+    "christoffersen_p": 0.0
+   },
+   {
+    "asset": "XOM",
+    "rate_all": 0.055406,
+    "rate_non_overlapping": 0.056005,
+    "days": 6678,
+    "kupiec_p": 0.027046,
+    "christoffersen_p": 0.0
+   }
+  ],
+  "crisis_rate": 0.07897607869438855
+ },
+ "model_portfolios_rate": 0.04838724168912848
+}

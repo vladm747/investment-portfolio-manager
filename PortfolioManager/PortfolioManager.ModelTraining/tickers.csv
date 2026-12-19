@@ -1,0 +1,104 @@
+symbol,role,sector,in_pilot
+AAPL,stock,Information Technology,1
+AMD,stock,Information Technology,1
+MSFT,stock,Information Technology,1
+IBM,stock,Information Technology,0
+INTC,stock,Information Technology,0
+TXN,stock,Information Technology,0
+ORCL,stock,Information Technology,0
+CSCO,stock,Information Technology,0
+QCOM,stock,Information Technology,0
+AMAT,stock,Information Technology,0
+ADBE,stock,Information Technology,0
+BAC,stock,Financials,1
+JPM,stock,Financials,1
+C,stock,Financials,0
+WFC,stock,Financials,0
+AIG,stock,Financials,0
+AXP,stock,Financials,0
+USB,stock,Financials,0
+PNC,stock,Financials,0
+SCHW,stock,Financials,0
+TRV,stock,Financials,0
+JNJ,stock,Health Care,1
+LLY,stock,Health Care,1
+MRK,stock,Health Care,1
+PFE,stock,Health Care,1
+UNH,stock,Health Care,1
+ABT,stock,Health Care,0
+MDT,stock,Health Care,0
+BMY,stock,Health Care,0
+AMGN,stock,Health Care,0
+TMO,stock,Health Care,0
+KO,stock,Consumer Staples,1
+PEP,stock,Consumer Staples,1
+PG,stock,Consumer Staples,1
+WMT,stock,Consumer Staples,1
+CL,stock,Consumer Staples,0
+MO,stock,Consumer Staples,0
+GIS,stock,Consumer Staples,0
+KMB,stock,Consumer Staples,0
+HSY,stock,Consumer Staples,0
+BBY,stock,Consumer Discretionary,1
+HD,stock,Consumer Discretionary,1
+MCD,stock,Consumer Discretionary,0
+F,stock,Consumer Discretionary,0
+NKE,stock,Consumer Discretionary,0
+LOW,stock,Consumer Discretionary,0
+TGT,stock,Consumer Discretionary,0
+SBUX,stock,Consumer Discretionary,0
+TJX,stock,Consumer Discretionary,0
+ROST,stock,Consumer Discretionary,0
+CVX,stock,Energy,1
+XOM,stock,Energy,1
+RRC,stock,Energy,1
+SLB,stock,Energy,0
+COP,stock,Energy,0
+OXY,stock,Energy,0
+HAL,stock,Energy,0
+EOG,stock,Energy,0
+DVN,stock,Energy,0
+GE,stock,Industrials,1
+MMM,stock,Industrials,0
+BA,stock,Industrials,0
+CAT,stock,Industrials,0
+HON,stock,Industrials,0
+UNP,stock,Industrials,0
+EMR,stock,Industrials,0
+DE,stock,Industrials,0
+GD,stock,Industrials,0
+LMT,stock,Industrials,0
+DUK,stock,Utilities,0
+SO,stock,Utilities,0
+NEE,stock,Utilities,0
+AEP,stock,Utilities,0
+ED,stock,Utilities,0
+XEL,stock,Utilities,0
+PEG,stock,Utilities,0
+ETR,stock,Utilities,0
+D,stock,Utilities,0
+APD,stock,Materials,0
+SHW,stock,Materials,0
+NEM,stock,Materials,0
+ECL,stock,Materials,0
+PPG,stock,Materials,0
+IP,stock,Materials,0
+NUE,stock,Materials,0
+VMC,stock,Materials,0
+T,stock,Communication Services,0
+VZ,stock,Communication Services,0
+DIS,stock,Communication Services,0
+CMCSA,stock,Communication Services,0
+OMC,stock,Communication Services,0
+NYT,stock,Communication Services,0
+SPG,stock,Real Estate,0
+PSA,stock,Real Estate,0
+UDR,stock,Real Estate,0
+WELL,stock,Real Estate,0
+FRT,stock,Real Estate,0
+KIM,stock,Real Estate,0
+VNO,stock,Real Estate,0
+HST,stock,Real Estate,0
+^GSPC,market_index,,0
+^SP500TR,benchmark,,0
+^VIX,vix,,0
