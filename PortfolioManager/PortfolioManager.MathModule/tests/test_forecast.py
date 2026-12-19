@@ -1,9 +1,9 @@
 """The risk forecast without HTTP: the bundled model, agreement with the training code, the portfolio series, the
 flags for unusual inputs, and refusing a model folder that does not fit this service.
 
-``tests/data/forecast_expected.json`` holds what the training code (ml-training/risk_model/predict.py) forecast for
-the synthetic prices in ``tests/data/forecast_prices.csv`` with the bundled model (``make_forecast_fixture.py`` wrote
-both). If a feature, a correction or the GARCH blend were computed differently here, these numbers would differ.
+``tests/data/forecast_expected.json`` holds what the training code
+(``PortfolioManager.ModelTraining/risk_model/predict.py``) forecast for the synthetic prices in
+``tests/data/forecast_prices.csv`` with the bundled model (``make_forecast_fixture.py`` wrote both). If a feature, a correction or the GARCH blend were computed differently here, these numbers would differ.
 """
 
 from __future__ import annotations

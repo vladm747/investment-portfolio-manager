@@ -1,6 +1,6 @@
 {
  "model_version": "risk-v1",
- "created_utc": "2026-11-15T19:14:53+00:00",
+ "created_utc": "2026-11-15T11:23:43+00:00",
  "horizon_days": 63,
  "features": [
   "ret_21",
@@ -33,14 +33,14 @@
   "file": "vol.txt",
   "objective": "log",
   "output": "ln(vol)",
-  "bias_s2": 0.06221675058622975,
+  "bias_s2": 0.061739131981442805,
   "garch_blend": true
  },
  "var95": {
   "file": "var95.txt",
   "method": "target",
   "output": "VaR (positive daily loss)",
-  "k": 1.075656901153077
+  "k": 1.0753403581712229
  },
  "mdd": {
   "file": "mdd.txt",
@@ -48,16 +48,16 @@
  },
  "intervals_80": {
   "vol": [
-   0.7204678824800369,
-   1.3212466003141434
+   0.7213365245827811,
+   1.3202032839802156
   ],
   "var95": [
-   0.6045876022709961,
-   1.2735627817734647
+   0.6038722185069968,
+   1.275298721934872
   ],
   "mdd": [
-   0.4697683656031957,
-   1.7856158473639223
+   0.4692427523199183,
+   1.7865206418591935
   ]
  },
  "how_to_forecast": "features of the last day -> vol = exp(pred) * exp(bias_s2/2) (log) or pred (gamma); if garch_blend, average with GARCH(1,1) on 10 years; var95 = max(pred, 0) * k (target) or -pred (quantile); mdd = max(pred, 0); interval = forecast * [lo_ratio, hi_ratio]",
@@ -343,11 +343,11 @@
  },
  "data_fingerprint": "8f15ac8f575685c2",
  "versions": {
-  "python": "3.13.16",
-  "lightgbm": "4.6.0",
-  "numpy": "2.4.6",
-  "pandas": "2.2.3",
-  "scikit_learn": "1.6.1"
+  "python": "3.13.18",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "scikit_learn": "1.9.1"
  },
  "stale_after_days": 60,
  "walk_forward": {
@@ -360,51 +360,51 @@
    "intervals_80": true,
    "portfolio_method": true
   },
-  "var_breach_rate": 0.05071564899791163,
+  "var_breach_rate": 0.050721641453410155,
   "dm": {
    "vol_vs_ewma_qlike": {
-    "relative": -0.3386276984506127,
-    "p_value": 0.008198157182829124
+    "relative": -0.3385020705941815,
+    "p_value": 0.008317913343446781
    },
    "vol_vs_system_qlike": {
-    "relative": -0.507541765824813,
-    "p_value": 6.3938252161444e-05
+    "relative": -0.5074481857945696,
+    "p_value": 6.296408135453291e-05
    },
    "vol_vs_system_ae": {
-    "relative": -0.4322982067640665,
+    "relative": -0.4321843679971532,
     "p_value": 0.0
    },
    "vol_vs_252_qlike": {
-    "relative": -0.2956705741786447,
-    "p_value": 6.200084868157596e-05
+    "relative": -0.2955367934476575,
+    "p_value": 6.158438735948124e-05
    },
    "var_vs_hist252_ae": {
-    "relative": -0.08715797340401334,
-    "p_value": 0.037348946690794804
+    "relative": -0.08598148718610812,
+    "p_value": 0.039756255511737004
    },
    "var_vs_system_ae": {
-    "relative": -0.3795495588067316,
+    "relative": -0.37875006111715004,
     "p_value": 0.0
    },
    "mdd_vs_hist_ae": {
-    "relative": -0.2070265316131813,
+    "relative": -0.20708451905681213,
     "p_value": 0.0
    },
    "vol_vs_garch_qlike": {
-    "relative": -0.1199211662923869,
-    "p_value": 1.6568169058928106e-10
+    "relative": -0.11981759890639225,
+    "p_value": 1.7318901868179637e-10
    },
    "portfolio_vol_vs_ewma_qlike": {
-    "relative": -0.413755318283926,
-    "p_value": 0.08574858410047437
+    "relative": -0.41373166174882403,
+    "p_value": 0.08600507180997297
    },
    "portfolio_vol_vs_system_qlike": {
-    "relative": -0.4112689297190798,
-    "p_value": 0.023417563832597965
+    "relative": -0.4112451728515738,
+    "p_value": 0.023295526205270534
    },
    "portfolio_cov_vs_direct_qlike": {
-    "relative": 0.15316757692804497,
-    "p_value": 0.06892385571046034
+    "relative": 0.153256936525589,
+    "p_value": 0.06885225477421852
    }
   }
  }

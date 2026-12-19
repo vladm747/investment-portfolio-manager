@@ -1,14 +1,17 @@
 """The trained risk model: three LightGBM boosters in LightGBM's own text format and ``meta.json``.
 
-The model is trained offline (ml-training, ``train.py --mode final``) and saved as plain files, never as a pickle,
-which runs code when loaded and breaks between library versions. The service only reads them.
+The model is trained offline (``PortfolioManager.ModelTraining``, ``train.py --mode final``) and saved as plain
+files, never as a pickle, which runs code when loaded and breaks between library versions. The service only reads
+them.
 
 For each column of a price frame (a stock or a portfolio), on the frame's last day (meta.json "how_to_forecast"):
 
     features   the 24 features of that day, in the order of meta.json "features" (``features.py``)
     vol        exp(pred) * exp(s^2 / 2): the booster was trained on ln(vol), so exp(pred) is the median and the factor
                (s^2 = variance of past log errors) turns it into the mean; then averaged with GARCH(1,1) on up to
-               10 years of daily returns when GARCH converges (``garch.py``)
+               10 years of daily returns whenever GARCH gives a value (``garch.py``: at least 504 days of returns
+               and a fit that does not fail); otherwise the LightGBM forecast alone. In the walk-forward test of
+               the reference run GARCH gave a value for every forecast
     VaR 95%    max(pred, 0) * k, with k scaling past forecasts so that exactly 5% of them were broken
     MDD        max(pred, 0)
     80% band   forecast * [lo, hi]: lo and hi are the 10th and 90th percentiles of actual / forecast over the last
