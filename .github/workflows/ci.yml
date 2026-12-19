@@ -1,5 +1,5 @@
-# Build and test all three parts of Portfolio Manager on every push to master and every pull request.
-# Nothing here needs secrets, a database or the network beyond package downloads:
+# Build and test every part of Portfolio Manager (API, math service, model training, client) on every push to
+# master and every pull request. Nothing here needs secrets, a database or the network beyond package downloads:
 # the .NET tests use an in-memory database, and the Python tests run with sockets blocked.
 name: CI
 
@@ -76,6 +76,32 @@ jobs:
       - name: Build Docker image
         # Build only; the container is not started, so nothing calls Yahoo Finance.
         run: docker build --tag portfolio-math-module:ci .
+
+  training:
+    name: Model training (leak tests, reference run)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PortfolioManager/PortfolioManager.ModelTraining
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: PortfolioManager/PortfolioManager.ModelTraining/requirements.txt
+
+      - name: Install
+        run: python -m pip install -r requirements.txt
+
+      - name: Test
+        # No prices and no training: the leak tests use synthetic prices, the reference run is read from its run log
+        # (runs/2026-11-15-cloud/test/forecasts.csv.gz) and must give its own Diebold-Mariano tests back.
+        run: python -m pytest -q tests
+
+      - name: Tables of the reference run
+        run: python tools/tables.py runs/2026-11-15-cloud --check
 
   client:
     name: React client (test, build)
