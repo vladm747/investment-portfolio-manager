@@ -21,7 +21,16 @@ pytestmark = pytest.mark.allow_hosts(["127.0.0.1", "::1"])
 
 PRICES = Path(__file__).resolve().parent / "data" / "forecast_prices.csv"
 METRIC_KEYS = {"value", "low", "high", "previous"}
-RISK_KEYS = {"volatility", "valueAtRisk95", "maxDrawdown", "outOfDomain", "outOfDomainFeatures", "staleQuotes"}
+RISK_KEYS = {
+    "volatility",
+    "valueAtRisk95",
+    "maxDrawdown",
+    "outOfDomain",
+    "outOfDomainFeatures",
+    "staleQuotes",
+    "garchUsed",
+    "garchConverged",
+}
 
 
 @pytest.fixture
@@ -65,6 +74,7 @@ def test_forecast_of_a_portfolio_and_its_stocks(client: TestClient, provider: Fa
         assert 0 < metric["low"] < metric["value"] < metric["high"]
         assert metric["previous"] > 0
     assert portfolio["outOfDomain"] is False and portfolio["outOfDomainFeatures"] == []
+    assert portfolio["garchUsed"] is True and isinstance(portfolio["garchConverged"], bool)
 
     assert [(asset["symbol"], asset["weight"]) for asset in body["assets"]] == [("AAA", 0.6), ("BBB", 0.4)]
     assert all(set(asset["forecast"]) == RISK_KEYS for asset in body["assets"])

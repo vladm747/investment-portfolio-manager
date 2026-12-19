@@ -103,6 +103,21 @@ def test_forecast_of_stocks_with_different_histories_equals_the_training_codes(
         assert bool(row["out_of_domain"]) == expected["out_of_domain"]
 
 
+def test_each_forecast_says_whether_garch_entered_its_volatility(model: RiskModel, closes: pd.DataFrame) -> None:
+    # 900 days give AAA and BBB a GARCH value; CCC's 320 days do not (504 at least), so it is LightGBM alone.
+    stocks, index_close, vix = market_frame(closes, ["AAA", "BBB", "CCC"], use_vix=True)
+
+    result = model.forecast(stocks, index_close, vix)
+
+    assert result["garch_used"].tolist() == [True, True, False]
+    assert all(isinstance(result.loc[symbol, "garch_converged"], bool) for symbol in ("AAA", "BBB"))
+    assert result.loc["CCC", "garch_converged"] is None
+
+    portfolio = forecast_portfolio(model, closes, {"AAA": 0.5, "CCC": 0.5})
+    assert portfolio.portfolio.garch_used is False  # the portfolio series starts with CCC
+    assert [(a.symbol, a.forecast.garch_used) for a in portfolio.assets] == [("AAA", True), ("CCC", False)]
+
+
 def test_a_forecast_is_repeatable(model: RiskModel, closes: pd.DataFrame) -> None:
     first = forecast_portfolio(model, closes, {"AAA": 0.5, "CCC": 0.5})
     second = forecast_portfolio(model, closes, {"AAA": 0.5, "CCC": 0.5})

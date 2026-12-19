@@ -59,6 +59,8 @@ class RiskForecast:
     out_of_domain: bool
     out_of_domain_features: tuple[str, ...]
     stale_quotes: bool
+    garch_used: bool  # the volatility averages LightGBM with GARCH(1,1); False: LightGBM alone
+    garch_converged: bool | None  # the GARCH optimiser reported convergence; None when GARCH gave no value
 
 
 @dataclass(frozen=True)
@@ -151,6 +153,8 @@ def _risk(row: pd.Series, previous: pd.Series) -> RiskForecast:
         out_of_domain=bool(row["out_of_domain"]),
         out_of_domain_features=tuple(row["out_of_domain_features"]),
         stale_quotes=bool(row["stale_quotes"]),
+        garch_used=bool(row["garch_used"]),
+        garch_converged=None if row["garch_converged"] is None else bool(row["garch_converged"]),
     )
 
 

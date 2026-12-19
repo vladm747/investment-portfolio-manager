@@ -104,6 +104,8 @@ Every decision date is saved as soon as it is done (`results/<mode>/forecasts/`)
 ## The service's copies
 
 `PortfolioManager.MathModule/app/forecast/features.py` is `risk_model/features.py` below its docstring, and its
-`garch.py` holds `risk_model/baselines.garch_vol`; `tests/test_service_copies.py` fails if they drift apart. The
+`garch.py` computes what `risk_model/baselines.garch_vol` computes, also reporting the optimiser's convergence flag
+(the forecast response shows `garchUsed` and `garchConverged`). `tests/test_service_copies.py` fails if they drift
+apart: the features file must be the same text, and GARCH must give the same bits on simulated returns. The
 service's own `tests/test_forecast.py` compares its forecasts with what `risk_model/predict.py` gives for the same
 prices (`tests/data/make_forecast_fixture.py` writes those numbers).
