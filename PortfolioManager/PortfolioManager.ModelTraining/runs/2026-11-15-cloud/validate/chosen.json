@@ -1,0 +1,12 @@
+{
+ "vol_objective": "log",
+ "vix": true,
+ "garch_blend": true,
+ "var_method": "target",
+ "validation_period": [
+  "1996-01-01",
+  "1999-12-31"
+ ],
+ "variants_tried": 16,
+ "rule": "volatility: lowest QLIKE over objective x VIX x GARCH blend; VaR: breach rate closest to 5% (then lower MAE) with the same VIX choice"
+}

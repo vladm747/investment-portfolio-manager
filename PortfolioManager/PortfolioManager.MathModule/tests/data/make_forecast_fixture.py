@@ -1,13 +1,14 @@
 """Writes the two files tests/test_forecast.py compares the service with. Not a test; run by hand, only again after
 the model or the training code changes:
 
-    python tests/data/make_forecast_fixture.py <path to ml-training>
+    python tests/data/make_forecast_fixture.py ../PortfolioManager.ModelTraining
 
 forecast_prices.csv    900 business days of synthetic closes (no market data): AAA and BBB for the whole period,
                        CCC listed 320 days before the end, ^GSPC and ^VIX. Seeded, so the file is reproducible.
-forecast_expected.json what the training code (ml-training/risk_model/predict.py) forecasts from those prices with
-                       models/risk-v1: its forecast_portfolio for AAA 60% + BBB 40%, and its forecast of the frame
-                       of all three stocks (CCC has too little history for GARCH, so that path is covered too).
+forecast_expected.json what the training code (PortfolioManager.ModelTraining/risk_model/predict.py) forecasts
+                       from those prices with models/risk-v1: its forecast_portfolio for AAA 60% + BBB 40%, and its
+                       forecast of the frame of all three stocks (CCC has too little history for GARCH, so that path
+                       is covered too).
 """
 
 from __future__ import annotations

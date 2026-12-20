@@ -1,0 +1,9 @@
+# Yahoo Finance's terms do not allow the prices to be published: the snapshot stays on your machine or Drive.
+# manifest.json (SHA-256 of every file) and quality_report.csv are kept, so a snapshot can be checked against them.
+data/prices/*.csv
+!data/prices/quality_report.csv
+# Outputs of your own runs; the reference run is in runs/.
+results/
+models/
+__pycache__/
+.pytest_cache/

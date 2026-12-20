@@ -78,4 +78,17 @@ def run_forecast(
         warnings.append("assets_without_forecast")
     if warnings:
         logger.info("Forecast for %s as of %s: %s", ", ".join(base_weights), result.as_of, ", ".join(warnings))
+    risks = [("portfolio", result.portfolio)] + [(a.symbol, a.forecast) for a in result.assets if a.forecast]
+    without_garch = [name for name, risk in risks if not risk.garch_used]
+    not_converged = [name for name, risk in risks if risk.garch_converged is False]
+    if without_garch:
+        logger.info(
+            "Volatility as of %s from LightGBM alone (no GARCH value): %s", result.as_of, ", ".join(without_garch)
+        )
+    if not_converged:
+        logger.warning(
+            "GARCH fit as of %s did not report convergence (its value is used, as in the model's test): %s",
+            result.as_of,
+            ", ".join(not_converged),
+        )
     return ForecastRun(forecast=result, card=card, age_days=age_days, stale=stale, warnings=tuple(warnings))

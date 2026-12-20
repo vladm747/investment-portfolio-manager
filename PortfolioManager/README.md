@@ -149,9 +149,11 @@ The maths modules take DataFrames and return plain values; only `providers.py` t
 
 `models/risk-v1` holds the trained model: three LightGBM boosters in LightGBM's text format (`vol.txt`, `var95.txt`,
 `mdd.txt`, never a pickle) and `meta.json` (features, horizon, calibration, 80% interval ratios, the feature ranges seen
-in training, the walk-forward results). It is trained offline with `train.py --mode final` of the training code, which
-is not in this repository yet, and goes into git and the Docker image as it is; the service only reads it. The service loads it once at start and refuses to start
-if the folder is missing, incomplete or lists other features than `app/forecast/features.py` computes.
+in training, the walk-forward results). It is trained offline with `train.py --mode final` of the training code in
+[`PortfolioManager.ModelTraining`](PortfolioManager.ModelTraining/README.md), on its reference run
+`runs/2026-11-15-cloud` (data snapshot `8f15ac8f575685c2`), whose run log reproduces every evaluation number, and goes
+into git and the Docker image as it is; the service only reads it. The service loads it once at start and refuses to
+start if the folder is missing, incomplete or lists other features than `app/forecast/features.py` computes.
 
 For a portfolio it downloads about 11 years of closes of its stocks, `^GSPC` and `^VIX`, builds the daily-rebalanced
 portfolio series on the `^GSPC` calendar and forecasts it directly (in the walk-forward test that beat combining the

@@ -1,14 +1,18 @@
 """The trained risk model: three LightGBM boosters in LightGBM's own text format and ``meta.json``.
 
-The model is trained offline (ml-training, ``train.py --mode final``) and saved as plain files, never as a pickle,
-which runs code when loaded and breaks between library versions. The service only reads them.
+The model is trained offline (``PortfolioManager.ModelTraining``, ``train.py --mode final``) and saved as plain
+files, never as a pickle, which runs code when loaded and breaks between library versions. The service only reads
+them.
 
 For each column of a price frame (a stock or a portfolio), on the frame's last day (meta.json "how_to_forecast"):
 
     features   the 24 features of that day, in the order of meta.json "features" (``features.py``)
     vol        exp(pred) * exp(s^2 / 2): the booster was trained on ln(vol), so exp(pred) is the median and the factor
                (s^2 = variance of past log errors) turns it into the mean; then averaged with GARCH(1,1) on up to
-               10 years of daily returns when GARCH converges (``garch.py``)
+               10 years of daily returns whenever GARCH gives a value (``garch.py``: at least 504 days of returns
+               and a fit that does not fail); otherwise the LightGBM forecast alone. In the walk-forward test of
+               the reference run GARCH gave a value for every forecast. Each forecast says which it was
+               (garch_used) and whether the GARCH optimiser reported convergence (garch_converged)
     VaR 95%    max(pred, 0) * k, with k scaling past forecasts so that exactly 5% of them were broken
     MDD        max(pred, 0)
     80% band   forecast * [lo, hi]: lo and hi are the 10th and 90th percentiles of actual / forecast over the last
@@ -31,7 +35,7 @@ import numpy as np
 import pandas as pd
 
 from .features import ANN, compute_features, feature_names, stale_mask
-from .garch import GARCH_YEARS, garch_vol
+from .garch import GARCH_YEARS, garch_forecast
 
 TARGETS = ("vol", "var95", "mdd")
 INTERVAL_LEVEL = 0.80
@@ -154,7 +158,8 @@ class RiskModel:
 
         Columns: vol, var95, mdd and their _lo / _hi bounds (NaN where the features of the last day are incomplete,
         for example with less than 253 days of history), features_ok, out_of_domain (a feature outside the range seen
-        in training, or stale quotes), out_of_domain_features (their names) and stale_quotes.
+        in training, or stale quotes), out_of_domain_features (their names), stale_quotes, garch_used (the volatility
+        averages LightGBM with GARCH(1,1); False: LightGBM alone) and garch_converged (None where GARCH gave no value).
         """
         feats = compute_features(prices, index_close, vix if self.use_vix else None)
         X = pd.DataFrame({name: feats[name].iloc[-1] for name in self.features})
@@ -172,12 +177,20 @@ class RiskModel:
             vol = np.exp(raw["vol"]) * np.exp(m["vol"]["bias_s2"] / 2)
         else:
             vol = raw["vol"]
+        garch_used = np.zeros(len(X.index), dtype=bool)
+        garch_converged: list[bool | None] = [None] * len(X.index)
         if m["vol"].get("garch_blend"):
             returns = prices.pct_change(fill_method=None).to_numpy()[-GARCH_YEARS * ANN :]
-            g = np.array(
-                [garch_vol(returns[:, k], self.horizon) if ok.iloc[k] else np.nan for k in range(prices.shape[1])]
-            )
+            fits = [
+                garch_forecast(returns[:, k], self.horizon) if ok.iloc[k] else (np.nan, None)
+                for k in range(prices.shape[1])
+            ]
+            g = np.array([value for value, _ in fits])
             vol = pd.Series(np.where(np.isfinite(g), (vol.to_numpy() + g) / 2, vol.to_numpy()), index=X.index)
+            garch_used = np.isfinite(g)
+            garch_converged = [
+                converged if used else None for (_, converged), used in zip(fits, garch_used, strict=True)
+            ]
         if self.var_method == "target":
             var = np.maximum(raw["var95"], MIN_VALUE) * m["var95"]["k"]
         else:
@@ -202,4 +215,6 @@ class RiskModel:
         out["stale_quotes"] = stale
         out["out_of_domain"] = [bool(names) or bool(is_stale) for names, is_stale in zip(outside, stale, strict=True)]
         out["features_ok"] = ok
+        out["garch_used"] = garch_used
+        out["garch_converged"] = pd.Series(garch_converged, index=X.index, dtype=object)
         return out

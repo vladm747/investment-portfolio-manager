@@ -1,10 +1,12 @@
 """The model's 23 features (+ VIX), computed from closing prices. Every feature on day t uses closes up to and
 including day t only.
 
-This file is the training code's ``risk_model/features.py`` (ml-training, model risk-v1) without changes below this
-docstring: the model only gives the forecasts it was tested on if the service computes every feature exactly as
-training did. ``tests/test_forecast.py`` checks the whole forecast against numbers the training code produced, so a
-change here that alters any feature fails that test. Change both copies together, and only with a retrained model.
+This file is the training code's ``risk_model/features.py`` (``PortfolioManager.ModelTraining``, model risk-v1)
+without changes below this docstring: the model only gives the forecasts it was tested on if the service computes
+every feature exactly as training did. ``tests/test_forecast.py`` checks the whole forecast against numbers the
+training code produced, so a change here that alters any feature fails that test, and the training folder's
+``tests/test_service_copies.py`` fails if the two copies differ. Change both together, and only with a retrained
+model.
 
 The service calls compute_features on the price history of the user's stocks and of the portfolio (columns of one
 DataFrame) together with ^GSPC and ^VIX, and takes the last row.

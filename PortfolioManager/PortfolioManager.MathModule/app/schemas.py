@@ -132,6 +132,14 @@ class RiskForecastOut(ApiModel):
     out_of_domain: bool = Field(description="A feature is outside the range seen in training, or quotes look stale.")
     out_of_domain_features: list[str]
     stale_quotes: bool
+    garch_used: bool = Field(
+        description="The volatility forecast averages LightGBM with GARCH(1,1); false: LightGBM alone (less than "
+        "504 days of returns, or the GARCH fit failed)."
+    )
+    garch_converged: bool | None = Field(
+        description="The GARCH optimiser reported convergence; null when GARCH gave no value. The forecast uses the "
+        "GARCH value either way, as in the model's test."
+    )
 
 
 class AssetForecastOut(ApiModel):

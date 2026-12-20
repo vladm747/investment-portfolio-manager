@@ -176,6 +176,8 @@ def _risk_forecast(risk: RiskForecast) -> RiskForecastOut:
         out_of_domain=risk.out_of_domain,
         out_of_domain_features=list(risk.out_of_domain_features),
         stale_quotes=risk.stale_quotes,
+        garch_used=risk.garch_used,
+        garch_converged=risk.garch_converged,
     )
 
 
