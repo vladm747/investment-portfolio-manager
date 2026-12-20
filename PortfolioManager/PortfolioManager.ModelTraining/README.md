@@ -124,8 +124,10 @@ python tools/compare_runs.py runs/2026-11-15-cloud <dir>
 
 Result: all 11 Diebold-Mariano tests of thesis table 3.5 come out again (largest difference 7e-15), as do the stock
 volatility metrics of table 3.4 and the VaR breach rates (largest relative difference 1.3e-15); all six success
-criteria pass. All 78,200 forecasts equal the reference log within its rounding (5e-7). The small summaries of this run
-are in `runs/2026-12-20-rerun/test`; `tests/test_reference_run.py` compares them with the reference run.
+criteria pass. Exported with `python tools/export_run.py <dir>/test/panel.parquet`, its run log is byte for byte the
+reference run's `forecasts.csv.gz` (78,200 forecasts, SHA-256 in `runs/2026-12-20-rerun/test/forecasts.csv.gz.sha256`),
+so every table built from the log comes out again too. Only the small summaries of this run are kept, in
+`runs/2026-12-20-rerun/test`; `tests/test_reference_run.py` compares them and the hash with the reference run.
 
 ## The modes
 

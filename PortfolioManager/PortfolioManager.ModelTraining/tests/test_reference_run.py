@@ -1,6 +1,7 @@
 """The reference run in runs/ must give its own numbers back from its run log, without prices or training.
 
 These read the committed run only; they take a few seconds and need no network."""
+import hashlib
 import json
 import subprocess
 import sys
@@ -90,3 +91,5 @@ def test_the_run_made_again_from_prices_gives_table_3_5_back():
     theirs = json.loads((RUN / "test" / "criteria.json").read_text())
     assert ours.keys() == theirs.keys() and all(c["passed"] for c in ours.values())
     same(ours, theirs, atol=1e-9)
+    log = (RUN / "test" / "forecasts.csv.gz").read_bytes()
+    assert hashlib.sha256(log).hexdigest() == (RERUN / "test" / "forecasts.csv.gz.sha256").read_text().split()[0]
