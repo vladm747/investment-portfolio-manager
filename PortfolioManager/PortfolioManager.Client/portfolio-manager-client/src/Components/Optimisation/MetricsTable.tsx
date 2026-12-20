@@ -25,6 +25,8 @@ export interface MetricComparison {
     lowerIsBetter?: boolean;
     strategyBaseValue: number;
     strategyOptimizedValue: number;
+    /** Equal weights (1/N) over the same window; missing from an older API. */
+    strategyEqualWeightValue?: number | null;
 }
 
 const LABELS: Record<Verdict, string> = { better: 'краще', worse: 'гірше', same: 'без змін' };
@@ -47,24 +49,39 @@ export function countVerdicts(comparisons: MetricComparison[]) {
     return { better: verdicts.filter((v) => v === 'better').length, total: verdicts.length };
 }
 
+/** The same count against equal weights, or null when the API did not send them. */
+export function countVerdictsAgainstEqualWeights(comparisons: MetricComparison[]) {
+    if (!hasEqualWeights(comparisons)) return null;
+    const verdicts = comparisons.map((item) => compareMetric(item.metricKey, item.strategyEqualWeightValue as number, item.strategyOptimizedValue));
+    return { better: verdicts.filter((v) => v === 'better').length, total: verdicts.length };
+}
+
+export function hasEqualWeights(comparisons: MetricComparison[]) {
+    return comparisons.length > 0 && comparisons.every((item) => typeof item.strategyEqualWeightValue === 'number');
+}
+
 export default function MetricsTable({ comparisons }: { comparisons: MetricComparison[] }) {
+    const equal = hasEqualWeights(comparisons);
     return (
         <Card component="section" aria-labelledby="metrics-title" sx={{ minWidth: 0 }}>
             <Box sx={{ px: 2.5, pt: 2.5, pb: 2 }}>
                 <Typography id="metrics-title" variant="h2">Порівняння показників</Typography>
                 <Typography variant="body2" color="text.secondary">
-                    Поточний портфель проти оптимізованого за однаковий історичний період
+                    {equal
+                        ? 'Поточні ваги, максимум Шарпа і рівні ваги за той самий історичний період. Зміна і висновок — максимум Шарпа проти поточних ваг.'
+                        : 'Поточні ваги проти максимуму Шарпа за той самий історичний період'}
                 </Typography>
             </Box>
             <TableContainer>
-                <Table aria-label="Порівняння показників" sx={{ minWidth: 640 }}>
+                <Table aria-label="Порівняння показників" sx={{ minWidth: equal ? 760 : 640 }}>
                     <TableHead>
                         <TableRow>
                             <TableCell sx={{ pl: 2.5 }}>Показник</TableCell>
                             <TableCell align="right">Поточний портфель</TableCell>
-                            <TableCell align="right">Оптимізований портфель</TableCell>
+                            <TableCell align="right">Максимум Шарпа</TableCell>
                             <TableCell align="right">Зміна</TableCell>
-                            <TableCell sx={{ pr: 2.5 }}>Висновок</TableCell>
+                            <TableCell sx={equal ? undefined : { pr: 2.5 }}>Висновок</TableCell>
+                            {equal && <TableCell align="right" sx={{ pr: 2.5 }}>Рівні ваги (1/N)</TableCell>}
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -94,9 +111,14 @@ export default function MetricsTable({ comparisons }: { comparisons: MetricCompa
                                     <TableCell align="right" sx={{ color: 'text.secondary' }}>
                                         {formatMetricChange(item.metricKey, item.strategyBaseValue, item.strategyOptimizedValue)}
                                     </TableCell>
-                                    <TableCell sx={{ pr: 2.5 }}>
+                                    <TableCell sx={equal ? undefined : { pr: 2.5 }}>
                                         <VerdictBadge verdict={verdict} />
                                     </TableCell>
+                                    {equal && (
+                                        <TableCell align="right" sx={{ pr: 2.5, color: 'text.secondary' }}>
+                                            {formatMetricValue(item.metricKey, item.strategyEqualWeightValue as number)}
+                                        </TableCell>
+                                    )}
                                 </TableRow>
                             );
                         })}

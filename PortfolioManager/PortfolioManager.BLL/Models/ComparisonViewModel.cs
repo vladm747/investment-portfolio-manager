@@ -16,6 +16,13 @@ public class ComparisonViewModel
 
     public double StrategyBaseValue { get; set; }
     public double StrategyOptimizedValue { get; set; }
+
+    /// <summary>
+    /// The same metric for equal weights (1/N) over the same window: the comparison that needs no estimate, which
+    /// max-Sharpe weights fitted on past prices usually fail to beat out of sample. null when the math service did not
+    /// send it.
+    /// </summary>
+    public double? StrategyEqualWeightValue { get; set; }
 }
 
 public class ComparisonResult

@@ -21,7 +21,8 @@ public static class PortfolioComparer
         new("expectedYearly", "Прогнозований річний дохід", set => set.ExpectedYearly),
     ];
 
-    public static ComparisonResult Compare(MetricSet strategyBase, MetricSet strategyOptimized) =>
+    public static ComparisonResult Compare(MetricSet strategyBase, MetricSet strategyOptimized,
+        MetricSet? strategyEqualWeight = null) =>
         new()
         {
             Comparisons = Metrics.Select(metric => new ComparisonViewModel
@@ -32,6 +33,7 @@ public static class PortfolioComparer
                 // An undefined metric is shown as 0, as before.
                 StrategyBaseValue = metric.Value(strategyBase) ?? 0,
                 StrategyOptimizedValue = metric.Value(strategyOptimized) ?? 0,
+                StrategyEqualWeightValue = strategyEqualWeight is null ? null : metric.Value(strategyEqualWeight) ?? 0,
             }).ToList()
         };
 }

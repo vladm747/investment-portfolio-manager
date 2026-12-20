@@ -94,6 +94,8 @@ def test_v1_optimisation(client: TestClient) -> None:
     assert len(expected_keys) == len(METRIC_NAMES)
     assert set(body["metrics"]["base"]) == expected_keys
     assert set(body["metrics"]["optimised"]) == expected_keys
+    assert set(body["metrics"]["equal"]) == expected_keys
+    assert body["weights"]["equal"] == pytest.approx({"AAA": 1 / 3, "BBB": 1 / 3, "CCC": 1 / 3})
 
 
 @pytest.mark.parametrize(

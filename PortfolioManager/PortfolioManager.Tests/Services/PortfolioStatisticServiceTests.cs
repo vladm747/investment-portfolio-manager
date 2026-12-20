@@ -26,9 +26,10 @@ public class PortfolioStatisticServiceTests
 
     private static OptimisationResponse Optimisation(
         MetricSet baseMetrics, MetricSet optimisedMetrics,
-        Dictionary<string, double> baseWeights, Dictionary<string, double> optimisedWeights) =>
+        Dictionary<string, double> baseWeights, Dictionary<string, double> optimisedWeights,
+        MetricSet? equalMetrics = null) =>
         new(new Period(new DateOnly(2020, 1, 2), new DateOnly(2024, 5, 6), 1090), 0,
-            new WeightsPair(baseWeights, optimisedWeights), new MetricsPair(baseMetrics, optimisedMetrics));
+            new WeightsPair(baseWeights, optimisedWeights), new MetricsPair(baseMetrics, optimisedMetrics, equalMetrics));
 
     private static Stock Position(string symbol, int quantity, decimal currentPrice, DateTime? entryDate = null) =>
         new() { Symbol = symbol, Quantity = quantity, EntryPrice = 1, CurrentPrice = currentPrice, EntryDate = entryDate ?? new DateTime(2024, 5, 6) };
@@ -130,6 +131,20 @@ public class PortfolioStatisticServiceTests
         var volatility = result.Comparisons[6];
         Assert.Equal(7, volatility.StrategyBaseValue);
         Assert.Equal(14, volatility.StrategyOptimizedValue);
+        Assert.Null(volatility.StrategyEqualWeightValue);
+    }
+
+    [Fact]
+    public async Task GetMetrics_passes_on_the_equal_weight_metrics()
+    {
+        _portfolios.Add(1, Owner, Position("AAPL", 1, 100), Position("MSFT", 1, 300));
+        _mathModule.Optimisation = _ => Optimisation(Metrics(1), Metrics(2),
+            new() { ["AAPL"] = 0.25, ["MSFT"] = 0.75 }, new() { ["AAPL"] = 1, ["MSFT"] = 0 }, equalMetrics: Metrics(3));
+
+        var result = await Service().GetMetricsAsync(Owner, 1);
+
+        var sharpe = result.Comparisons.Single(c => c.MetricKey == "sharpe");
+        Assert.Equal((3.0, 6.0, (double?)9.0), (sharpe.StrategyBaseValue, sharpe.StrategyOptimizedValue, sharpe.StrategyEqualWeightValue));
     }
 
     [Fact]

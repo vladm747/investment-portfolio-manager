@@ -179,5 +179,6 @@ public class ValuationApiTests : ApiTestBase
             new[] { "maxDrawdown", "volatility" },
             comparisons.Where(c => c.GetProperty("lowerIsBetter").GetBoolean()).Select(c => c.GetProperty("metricKey").GetString()));
         Assert.Equal(2, comparisons[0].GetProperty("strategyOptimizedValue").GetDouble());
+        Assert.Equal(3, comparisons[0].GetProperty("strategyEqualWeightValue").GetDouble());
     }
 }

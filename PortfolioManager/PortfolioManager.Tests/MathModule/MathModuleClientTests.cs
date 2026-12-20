@@ -99,6 +99,36 @@ public class MathModuleClientTests
         Assert.Null(result.Metrics.Base.Sortino);
         Assert.Equal(1.9, result.Metrics.Optimised.Sortino);
         Assert.Equal(-0.3, result.Metrics.Base.MaxDrawdown);
+        Assert.Null(result.Metrics.Equal); // a service from before the 1/N comparison
+    }
+
+    [Fact]
+    public async Task Optimise_reads_the_equal_weight_metrics()
+    {
+        const string response = """
+            {
+              "period": {"start": "2020-01-02", "end": "2024-05-06", "tradingDays": 1090},
+              "riskFreeRate": 0.0,
+              "weights": {"base": {"MSFT": 0.4, "AAPL": 0.6}, "optimised": {"MSFT": 0.7, "AAPL": 0.3},
+                          "equal": {"MSFT": 0.5, "AAPL": 0.5}},
+              "metrics": {
+                "base": {"cumulativeReturn": 1.5, "cagr": 0.2, "sharpe": 1.1, "sortino": 1.2, "calmar": 0.9,
+                         "maxDrawdown": -0.3, "volatility": 0.25, "expectedMonthly": 0.01, "expectedYearly": 0.12},
+                "optimised": {"cumulativeReturn": 1.8, "cagr": 0.22, "sharpe": 1.3, "sortino": 1.9, "calmar": 1.0,
+                              "maxDrawdown": -0.25, "volatility": 0.2, "expectedMonthly": 0.012, "expectedYearly": 0.14},
+                "equal": {"cumulativeReturn": 1.6, "cagr": 0.21, "sharpe": 1.2, "sortino": null, "calmar": 0.95,
+                          "maxDrawdown": -0.28, "volatility": 0.22, "expectedMonthly": 0.011, "expectedYearly": 0.13}
+              }
+            }
+            """;
+        var handler = new StubHandler().Json(HttpStatusCode.OK, response);
+
+        var result = await ClientFor(handler).OptimiseAsync(new OptimisationRequest(new[] { "MSFT", "AAPL" }, new[] { 0.4, 0.6 }));
+
+        Assert.NotNull(result.Metrics.Equal);
+        Assert.Equal(1.2, result.Metrics.Equal.Sharpe);
+        Assert.Null(result.Metrics.Equal.Sortino);
+        Assert.Equal(-0.28, result.Metrics.Equal.MaxDrawdown);
     }
 
     // A real answer of the math service: POST /v1/forecast on tests/data/forecast_prices.csv of the MathModule tests,

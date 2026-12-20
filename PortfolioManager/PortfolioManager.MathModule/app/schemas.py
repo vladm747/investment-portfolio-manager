@@ -56,11 +56,13 @@ class Period(ApiModel):
 class WeightsPair(ApiModel):
     base: dict[str, float]
     optimised: dict[str, float]
+    equal: dict[str, float] = Field(description="1/N: every symbol the same weight.")
 
 
 class MetricsPair(ApiModel):
     base: Metrics
     optimised: Metrics
+    equal: Metrics = Field(description="The equal-weight (1/N) portfolio over the same window, for comparison.")
 
 
 class OptimisationResponse(ApiModel):

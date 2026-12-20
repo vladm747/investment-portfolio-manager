@@ -45,6 +45,24 @@ public class PortfolioComparerTests
     }
 
     [Fact]
+    public void Each_metric_also_carries_its_equal_weight_value_when_the_service_sends_it()
+    {
+        var comparisons = PortfolioComparer.Compare(Metrics(1), Metrics(2), Metrics(3, sortino: null)).Comparisons;
+
+        Assert.Equal(9, comparisons.Single(c => c.MetricKey == "sharpe").StrategyEqualWeightValue);
+        Assert.Equal(-18, comparisons.Single(c => c.MetricKey == "maxDrawdown").StrategyEqualWeightValue);
+        Assert.Equal(0, comparisons.Single(c => c.MetricKey == "sortino").StrategyEqualWeightValue);
+    }
+
+    [Fact]
+    public void Without_equal_weights_from_the_service_their_values_are_null()
+    {
+        var comparisons = PortfolioComparer.Compare(Metrics(1), Metrics(2)).Comparisons;
+
+        Assert.All(comparisons, c => Assert.Null(c.StrategyEqualWeightValue));
+    }
+
+    [Fact]
     public void An_undefined_metric_is_shown_as_zero()
     {
         var sortino = PortfolioComparer.Compare(Metrics(1, sortino: null), Metrics(2, sortino: null)).Comparisons

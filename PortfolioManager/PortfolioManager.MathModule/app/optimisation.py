@@ -10,10 +10,13 @@ Given adjusted closes (one column per symbol) and the portfolio's current weight
    (PyPortfolioOpt ``mean_historical_return`` and ``sample_cov``, 252 trading days).
 4. Optimised weights w* = argmax (w . mu - rf) / sqrt(w' S w) subject to sum(w) = 1 and 0 <= w_i <= 1
    (``EfficientFrontier.max_sharpe``), with the same rf as the metrics.
-5. Both portfolios are held at constant weights, rebalanced daily: r_p,t = sum_i w_i r_i,t.
-   Their metrics come from ``metrics.summary`` over the same window.
+5. The current, the optimised and the equal-weight (1/N) portfolio are held at constant weights, rebalanced daily:
+   r_p,t = sum_i w_i r_i,t. Their metrics come from ``metrics.summary`` over the same window.
 
-The evaluation is in-sample: the weights are fitted and measured on the same period.
+The evaluation is in-sample: the weights are fitted and measured on the same period, which flatters the max-Sharpe
+weights. 1/N is shown next to them because it needs no estimate at all: in the walk-forward test of the thesis
+(100 portfolios, 2000-2026) max-Sharpe weights refitted on past data gave a median out-of-sample Sharpe ratio of 0.54
+against 0.69 for 1/N.
 """
 
 from __future__ import annotations
@@ -45,6 +48,8 @@ class OptimisationResult:
     optimised_weights: dict[str, float]
     base_metrics: dict[str, float]
     optimised_metrics: dict[str, float]
+    equal_weights: dict[str, float]
+    equal_metrics: dict[str, float]
 
 
 def normalise_portfolio(symbols: Sequence[str], weights: Sequence[float]) -> dict[str, float]:
@@ -130,10 +135,12 @@ def optimise(
     risk_free_rate: float,
     min_history_days: int = TRADING_DAYS_PER_YEAR,
 ) -> OptimisationResult:
-    """Max-Sharpe weights for the portfolio's symbols, and the nine metrics of the current and optimised portfolios."""
+    """Max-Sharpe weights for the portfolio's symbols, and the nine metrics of the current, the optimised and the
+    equal-weight portfolio."""
     prices = common_window(closes[list(base_weights)], min_history_days)
     returns = daily_returns(prices)
     optimised_weights = max_sharpe_weights(prices, risk_free_rate)
+    equal_weights = {symbol: 1 / len(base_weights) for symbol in base_weights}
 
     return OptimisationResult(
         start=returns.index[0].date(),
@@ -144,4 +151,6 @@ def optimise(
         optimised_weights=optimised_weights,
         base_metrics=metrics.summary(portfolio_returns(returns, base_weights), risk_free_rate),
         optimised_metrics=metrics.summary(portfolio_returns(returns, optimised_weights), risk_free_rate),
+        equal_weights=equal_weights,
+        equal_metrics=metrics.summary(portfolio_returns(returns, equal_weights), risk_free_rate),
     )

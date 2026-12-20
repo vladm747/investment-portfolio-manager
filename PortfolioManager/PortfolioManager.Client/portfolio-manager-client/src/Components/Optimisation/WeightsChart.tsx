@@ -32,7 +32,7 @@ function WeightsTooltip({ active, payload }: TooltipProps<number, string>) {
                 Поточна вага: {formatPercent(row.current, { digits: 1 })}
             </Typography>
             <Typography variant="caption" color="text.secondary" component="div" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-                Оптимізована вага: {formatPercent(row.optimised, { digits: 1 })}
+                Максимум Шарпа: {formatPercent(row.optimised, { digits: 1 })}
             </Typography>
         </Card>
     );
@@ -45,7 +45,7 @@ export default function WeightsChart({ baseWeights, optimisedWeights }: WeightsC
 
     const scale = useMemo(() => niceScale(0, Math.max(10, ...rows.flatMap((row) => [row.current, row.optimised])), 5), [rows]);
 
-    const summary = `Ваги тікерів, поточні та оптимізовані: ${rows
+    const summary = `Ваги тікерів, поточні та за максимумом Шарпа: ${rows
         .map((row) => `${row.symbol} ${formatPercent(row.current, { digits: 1 })} і ${formatPercent(row.optimised, { digits: 1 })}`)
         .join('; ')}`;
 
@@ -53,7 +53,7 @@ export default function WeightsChart({ baseWeights, optimisedWeights }: WeightsC
         <Card component="section" aria-labelledby="weights-title" sx={{ p: 2.5, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
             <Box>
                 <Typography id="weights-title" variant="h2">Ваги акцій у портфелі</Typography>
-                <Typography variant="body2" color="text.secondary">Частка кожної акції: зараз і після оптимізації</Typography>
+                <Typography variant="body2" color="text.secondary">Частка кожної акції: зараз і за максимумом Шарпа</Typography>
             </Box>
 
             <Box role="img" aria-label={summary} sx={{ height: 280, width: '100%', '& .recharts-wrapper': { fontFamily: colors.fontFamily } }}>
@@ -72,7 +72,7 @@ export default function WeightsChart({ baseWeights, optimisedWeights }: WeightsC
                         />
                         <Tooltip content={<WeightsTooltip />} cursor={{ fill: colors.grid, fillOpacity: 0.5 }} isAnimationActive={false} />
                         <Bar dataKey="current" name="Поточна вага" fill={colors.neutral} radius={[4, 4, 0, 0]} maxBarSize={22} isAnimationActive={false} />
-                        <Bar dataKey="optimised" name="Оптимізована вага" fill={colors.accent} radius={[4, 4, 0, 0]} maxBarSize={22} isAnimationActive={false} />
+                        <Bar dataKey="optimised" name="Максимум Шарпа" fill={colors.accent} radius={[4, 4, 0, 0]} maxBarSize={22} isAnimationActive={false} />
                     </BarChart>
                 </ResponsiveContainer>
             </Box>
@@ -84,7 +84,7 @@ export default function WeightsChart({ baseWeights, optimisedWeights }: WeightsC
                 </Box>
                 <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
                     <Box component="span" sx={{ width: 10, height: 10, borderRadius: '3px', background: colors.accent }} />
-                    Оптимізована вага
+                    Максимум Шарпа
                 </Box>
             </Box>
 
@@ -94,7 +94,7 @@ export default function WeightsChart({ baseWeights, optimisedWeights }: WeightsC
                         <TableRow>
                             <TableCell sx={{ pl: 2.5 }}>Тікер</TableCell>
                             <TableCell align="right">Поточна вага</TableCell>
-                            <TableCell align="right">Оптимізована вага</TableCell>
+                            <TableCell align="right">Максимум Шарпа</TableCell>
                             <TableCell align="right" sx={{ pr: 2.5 }}>Зміна</TableCell>
                         </TableRow>
                     </TableHead>
