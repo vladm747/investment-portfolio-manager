@@ -17,7 +17,9 @@ service only reads it.
 | `data/prices/manifest.json` | SHA-256 of every price file of snapshot `8f15ac8f575685c2`; the prices themselves are not in git |
 | `data/prices/quality_report.csv` | Checks of that snapshot: gaps against the S&P 500 calendar, moves over 40%, stale quotes |
 | `runs/2026-11-15-cloud/` | The reference run (validate + test), see below |
-| `tools/` | Tables, VaR checks and a one-date walk-through from the run log; the export that writes the run log |
+| `runs/2026-12-20-no-vix/` | The same walk-forward without the VIX feature, for the ablation (see below) |
+| `runs/2026-12-20-rerun/` | The reference run's test made again from the prices on 20.12.2026: its summaries only |
+| `tools/` | Tables, VaR checks, the ablation and a one-date walk-through from the run logs; the comparison of two runs; the export that writes a run log |
 | `tests/` | Leak tests, the identity of the service's copies, and the reference run giving its own numbers back |
 | `colab_train.ipynb` | The same steps in Google Colab |
 
@@ -75,6 +77,43 @@ Yahoo Finance revises past adjusted closes, so a fresh download is a new snapsho
 exact numbers need snapshot `8f15ac8f575685c2` (its files are listed with their SHA-256 in the manifest). Yahoo's
 terms do not allow the prices to be redistributed, so they are not in git. Every result records the fingerprint it
 was made on, and `tools/export_run.py` refuses a snapshot with another one.
+
+## What each part of the model adds: `runs/2026-12-20-no-vix`
+
+The model is LightGBM with the VIX feature, a bias correction exp(s²/2) and an average with GARCH(1,1). Each part is
+taken away in turn on the same 318 decision dates, stocks and test portfolios:
+
+- without GARCH, without the bias correction, LightGBM alone and VaR without its scale k: columns the reference run
+  already logs (the forecast before each step);
+- without VIX: a second walk-forward of this code on the same snapshot with only the VIX choice changed
+  (`chosen-no-vix.json`), made on 20.12.2026 in 44 min:
+  `python train.py --mode test --chosen runs/2026-12-20-no-vix/chosen-no-vix.json --out <dir>`, exported with
+  `python tools/ablation.py runs/2026-11-15-cloud runs/2026-12-20-no-vix --export`. Its log keeps the no-VIX
+  forecasts, the realised volatility and GARCH (checked equal to the reference run's: same rows) and the VaR breach
+  strings, including those of the reference model's VaR before k.
+
+```bash
+python tools/ablation.py runs/2026-11-15-cloud runs/2026-12-20-no-vix   # seconds; writes test/ablation.json
+```
+
+| Stocks, 2000-2026 | QLIKE | Model's change, p | Portfolios QLIKE | Model's change, p |
+|---|---|---|---|---|
+| Model | 0.240 | | 0.297 | |
+| Without GARCH(1,1) | 0.253 | −5.0%, 0.041 | 0.312 | −4.7%, 0.161 |
+| Without VIX | 0.243 | −1.2%, 0.219 | 0.302 | −1.8%, 0.199 |
+| Without bias correction | 0.246 | −2.4%, 0.199 | 0.303 | −2.1%, 0.314 |
+| LightGBM with VIX alone (no GARCH, no bias correction) | 0.274 | −12.2%, 0.017 | 0.330 | −10.1%, 0.110 |
+
+VaR 95% of stocks: breaches 5.07% (crisis years 5.89%) for the model, 5.04% (5.93%) without VIX, 6.55% (7.93%)
+without the scale k. For stocks only the GARCH average is significant on its own; VIX (chosen on 1996-1999, where it cut QLIKE by 7.3%)
+and the bias correction add 1-2% each, with the same sign for portfolios but not significantly; the bias correction and
+the GARCH average together cut LightGBM's loss by 12.2% (p 0.017). Without the bias correction the joint
+Mincer-Zarnowitz test rejects LightGBM's forecast (p 0.042); averaged with GARCH it does not (p 0.928). With VIX the
+VaR forecast's MAE is 1.7% lower (p 0.040). Without k, VaR fails the 4-6% criterion. Thesis table 3.11.
+
+## The reference run made again: `runs/2026-12-20-rerun`
+
+RERUN_PLACEHOLDER
 
 ## The modes
 

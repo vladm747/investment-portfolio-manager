@@ -7,11 +7,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 HERE = Path(__file__).resolve().parents[1]
 RUN = HERE / "runs" / "2026-11-15-cloud"
+NO_VIX = HERE / "runs" / "2026-12-20-no-vix"
 sys.path.insert(0, str(HERE / "tools"))
 
+import ablation  # noqa: E402
 import tables  # noqa: E402
 import var_checks  # noqa: E402
 
@@ -45,6 +48,20 @@ def test_committed_summaries_are_current():
         committed = json.loads((RUN / "test" / name).read_text())
         fresh = json.loads(json.dumps(build(RUN), default=float))
         same(committed, fresh, name)
+    committed = json.loads((NO_VIX / "test" / "ablation.json").read_text())
+    same(committed, json.loads(json.dumps(ablation.build(RUN, NO_VIX), default=float)), "ablation.json")
+
+
+def test_ablation_compares_the_same_rows_and_gives_the_no_vix_runs_own_numbers():
+    out = ablation.build(RUN, NO_VIX)  # raises SystemExit unless the realised values and GARCH of both runs agree
+    assert out["dates"] == 318
+    own = pd.read_csv(NO_VIX / "test" / "metrics_vol.csv").query("group == 'stocks'").set_index("method")
+    row = next(r for r in out["stocks_vol"] if r["column"] == "novix_vol")
+    for k in ("n", "mae", "rmse", "qlike"):
+        assert np.isclose(row[k], own.loc["vol_lgbm_log_cal_garch", k], rtol=1e-6), k
+    novix = json.loads((NO_VIX / "test" / "metrics.json").read_text())["var"]
+    assert np.isclose(out["stocks_var95"]["no_vix"]["breach_rate"], novix["model"]["breach_rate"], rtol=1e-6)
+    assert np.isclose(out["stocks_var95"]["no_vix"]["crisis_breach_rate"], novix["model_crisis"]["breach_rate"], rtol=1e-6)
 
 
 def test_var_rates_match_the_run():
