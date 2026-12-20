@@ -67,7 +67,7 @@ public class PortfolioStatisticService: IPortfolioStatisticService
 
         var result = await _mathModule.OptimiseAsync(new OptimisationRequest(symbols, baseWeights), cancellationToken);
 
-        var comparison = PortfolioComparer.Compare(result.Metrics.Base, result.Metrics.Optimised);
+        var comparison = PortfolioComparer.Compare(result.Metrics.Base, result.Metrics.Optimised, result.Metrics.Equal);
 
         // The client pairs the two lists by position, so the current weights follow the order of the optimised ones.
         comparison.Weights = new Weights

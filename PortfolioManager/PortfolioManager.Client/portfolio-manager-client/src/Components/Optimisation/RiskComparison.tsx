@@ -41,7 +41,7 @@ export default function RiskComparison({ forecast }: { forecast: OptimisationRis
 
     const unusual = [
         forecast.base.outOfDomain && `поточний портфель: ${outOfDomainReason(forecast.base)}`,
-        forecast.optimised.outOfDomain && `оптимізований портфель: ${outOfDomainReason(forecast.optimised)}`,
+        forecast.optimised.outOfDomain && `ваги максимуму Шарпа: ${outOfDomainReason(forecast.optimised)}`,
     ].filter(Boolean);
 
     return (
@@ -59,7 +59,7 @@ export default function RiskComparison({ forecast }: { forecast: OptimisationRis
                         <TableRow>
                             <TableCell sx={{ pl: 2.5 }}>Показник</TableCell>
                             <TableCell align="right">Поточний портфель</TableCell>
-                            <TableCell align="right">Оптимізований портфель</TableCell>
+                            <TableCell align="right">Максимум Шарпа</TableCell>
                             <TableCell sx={{ pr: 2.5 }}>Висновок</TableCell>
                         </TableRow>
                     </TableHead>

@@ -42,9 +42,39 @@ test('compares the current and the optimised portfolio and notes that the result
 
     expect(await screen.findByRole('heading', { name: 'Оптимізація портфеля', level: 1 })).toBeInTheDocument();
     expect(await screen.findByText(/in-sample/)).toBeInTheDocument();
-    expect(screen.getByText('Оптимізований портфель кращий за 8 з 9 показників.')).toBeInTheDocument();
+    expect(screen.getByText('На історичному вікні максимум Шарпа кращий за поточні ваги за 8 з 9 показників.')).toBeInTheDocument();
+    // An API without equal weights: no 1/N column.
+    expect(screen.queryByRole('columnheader', { name: 'Рівні ваги (1/N)' })).not.toBeInTheDocument();
     expect(document.title).toBe('Оптимізація · Дивідендний · Portfolio Manager');
     expect(screen.getByRole('navigation', { name: 'Навігаційний ланцюжок' })).toHaveTextContent('ПортфеліДивіденднийОптимізація');
+});
+
+// The same metrics for equal weights (1/N), as the API sends them since the 1/N comparison.
+const equalWeightValues: Record<string, number> = {
+    cumulativeReturn: 3.1, cagr: 0.245, sharpe: 1.25, sortino: 1.8, calmar: 0.9,
+    maxDrawdown: -0.27, volatility: 0.205, expectedMonthly: 0.0204, expectedYearly: 0.245,
+};
+const withEqualWeights = {
+    ...result,
+    comparisons: result.comparisons.map((item) => ({ ...item, strategyEqualWeightValue: equalWeightValues[item.metricKey] })),
+};
+
+test('names the max-Sharpe weights as in-sample and shows equal weights next to them', async () => {
+    serve(() => ({ status: 200, data: withEqualWeights }));
+    renderPage();
+
+    const table = await screen.findByRole('table', { name: 'Порівняння показників' });
+    expect(within(table).getByRole('columnheader', { name: 'Максимум Шарпа' })).toBeInTheDocument();
+    expect(within(table).getByRole('columnheader', { name: 'Рівні ваги (1/N)' })).toBeInTheDocument();
+    const sharpe = within(table).getByText('Коефіцієнт Шарпа').closest('tr') as HTMLElement;
+    expect(plain(sharpe.lastElementChild!.textContent)).toBe('1,25');
+
+    expect(screen.getByText('Максимум Шарпа на історичному вікні (in-sample).')).toBeInTheDocument();
+    expect(screen.getByText(/0,54 проти 0,69 у рівних ваг/)).toBeInTheDocument();
+    expect(screen.getByText(/Мінімальна дисперсія та HRP/)).toHaveTextContent('заплановані в наступних версіях');
+    // In-sample, max Sharpe beats equal weights on every metric but the drawdown here.
+    expect(screen.getByText(/за рівні ваги — за 8 з 9\./)).toBeInTheDocument();
+    expect(plain(screen.getByText(/1\/N 1,25/).textContent)).toBe('було 1,18 · 1/N 1,25');
 });
 
 test('percentages and ratios are formatted by what they are', async () => {

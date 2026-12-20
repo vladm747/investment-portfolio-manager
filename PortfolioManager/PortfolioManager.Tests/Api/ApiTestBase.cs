@@ -43,7 +43,8 @@ public abstract class ApiTestBase
                 request.Symbols.ToDictionary(symbol => symbol, _ => 1.0 / request.Symbols.Count)),
             new MetricsPair(
                 new MetricSet(1, 2, 3, 4, 5, -6, 7, 8, 9),
-                new MetricSet(2, 4, 6, 8, 10, -3, 5, 16, 18)));
+                new MetricSet(2, 4, 6, 8, 10, -3, 5, 16, 18),
+                new MetricSet(3, 6, 9, 12, 15, -9, 21, 24, 27)));
 
     protected static async Task<T> ReadAsync<T>(HttpResponseMessage response)
     {

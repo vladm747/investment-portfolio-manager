@@ -143,6 +143,19 @@ def test_optimise_uses_one_risk_free_rate_for_weights_and_metrics() -> None:
     assert (result.start, result.end, result.trading_days) == (returns.index[0].date(), returns.index[-1].date(), 799)
 
 
+def test_optimise_compares_with_equal_weights_over_the_same_window() -> None:
+    closes = random_walk_prices(["A", "B", "C", "D"], days=600)
+    closes.loc[closes.index[:100], "D"] = float("nan")  # D listed later: the window starts at its first close
+    rf = 0.02
+
+    result = optimise(closes, {"A": 0.7, "B": 0.1, "C": 0.1, "D": 0.1}, risk_free_rate=rf, min_history_days=252)
+
+    returns = daily_returns(common_window(closes, 252))
+    assert result.equal_weights == {"A": 0.25, "B": 0.25, "C": 0.25, "D": 0.25}
+    assert result.trading_days == len(returns) == 499
+    assert result.equal_metrics == pytest.approx(metrics.summary(returns.mean(axis=1), rf), nan_ok=True)
+
+
 def test_portfolio_returns_are_the_weighted_sum_of_daily_returns() -> None:
     returns = pd.DataFrame({"A": [0.01, -0.02], "B": [0.03, 0.01]}, index=pd.bdate_range("2024-01-01", periods=2))
 

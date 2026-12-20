@@ -177,7 +177,7 @@ optimiser and the metrics alike), `HISTORY_START` (default 2010-07-01), `MIN_HIS
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | Liveness; no API key, no Yahoo call |
-| `POST /v1/optimisation` | `{symbols, weights}` → period, risk-free rate, base and optimised weights and metrics |
+| `POST /v1/optimisation` | `{symbols, weights}` → period, risk-free rate, weights and metrics of the current, the max-Sharpe (`optimised`) and the equal-weight (`equal`, 1/N) portfolio over the same window |
 | `POST /v1/growth` | `{positions: [{symbol, quantity, entryDate}]}` → `{points: [{date, value}]}` |
 | `POST /v1/prices` | `{symbols}` → `{prices, missing}`, one Yahoo request for all uncached symbols |
 | `GET /v1/stocks/{symbol}` | name, currency, sector, price |
@@ -235,7 +235,7 @@ are numbers: `api/portfolios/abc` is a 404.
 | `PUT api/positions/{id}` | Change the number of shares `{quantity}` | 200, the position |
 | `DELETE api/positions/{id}` | Remove a position | 204 |
 | `GET api/portfolios/{id}/growth` | Daily value of the portfolio since its first purchase | 200 |
-| `GET api/portfolios/{id}/optimisation` | The portfolio against the max-Sharpe one: nine metrics, each with a `metricKey`, both sets of weights, and `riskForecast` (the forecast risk of both, or null) | 200 |
+| `GET api/portfolios/{id}/optimisation` | The portfolio against the max-Sharpe one: nine metrics, each with a `metricKey` and the value for equal weights (`strategyEqualWeightValue`, null from an older math service), both sets of weights, and `riskForecast` (the forecast risk of both, or null) | 200 |
 | `GET api/portfolios/{id}/forecast` | Risk over the next three months from the trained model: volatility, VaR 95% and maximum drawdown with 80% intervals and last-three-months values, for the portfolio and each stock; the losses in money; model age and warnings | 200 |
 | `GET api/user/me`, `DELETE api/user/user` | The signed-in user, delete own account | 200 |
 | `GET api/admin/users` (admin) | Totals (users, admins, active in the last 7 days, portfolios) and one row per user: id, name, e-mail, roles, number of portfolios, last active time (UTC; from `User.TokenCreated`, null if never signed in). Profile and counts only; read-only | 200 |
@@ -278,6 +278,9 @@ The routes before this release (`api/portfolio/{id}`, `api/stock/...`, `api/stoc
 - **Comparison.** Each entry of `GET api/portfolios/{id}/optimisation` carries a stable `metricKey` (`sharpe`,
   `maxDrawdown`, ...) and `lowerIsBetter` next to the Ukrainian `metricName`. The client keys its rules and
   descriptions by `metricKey` and shows `metricName`. For `maxDrawdown`, which is negative, "lower" means smaller in size.
+  The max-Sharpe weights are fitted and measured on the same window, so the page calls them "на історичному вікні"
+  and shows equal weights (1/N) next to them: in the thesis's walk-forward test of 100 portfolios (2000-2026) max-Sharpe
+  weights refitted on past prices had a median out-of-sample Sharpe ratio of 0.54 against 0.69 for 1/N.
 
 The HTTP tests (`PortfolioManager.Tests/Api`) start the real API from `Program` over EF Core's in-memory database and a
 fake math module, so they check these rules end to end without SQL Server, Yahoo or the Python service.

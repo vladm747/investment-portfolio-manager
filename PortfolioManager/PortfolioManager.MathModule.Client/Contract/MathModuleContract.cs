@@ -19,7 +19,11 @@ public sealed record WeightsPair(
     IReadOnlyDictionary<string, double> Base,
     IReadOnlyDictionary<string, double> Optimised);
 
-public sealed record MetricsPair(MetricSet Base, MetricSet Optimised);
+/// <summary>
+/// The metrics of the current, the max-Sharpe and the equal-weight (1/N) portfolio over the same window.
+/// <paramref name="Equal"/> is null from a math service older than the 1/N comparison.
+/// </summary>
+public sealed record MetricsPair(MetricSet Base, MetricSet Optimised, MetricSet? Equal = null);
 
 /// <summary>
 /// All values are fractions (0.12 = 12 %) except the ratios (Sharpe, Sortino, Calmar).

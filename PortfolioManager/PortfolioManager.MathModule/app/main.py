@@ -123,14 +123,19 @@ def _optimisation_response(result: OptimisationResult) -> OptimisationResponse:
     return OptimisationResponse(
         period=Period(start=result.start, end=result.end, trading_days=result.trading_days),
         risk_free_rate=result.risk_free_rate,
-        weights=WeightsPair(base=result.base_weights, optimised=result.optimised_weights),
-        metrics=MetricsPair(base=_metrics(result.base_metrics), optimised=_metrics(result.optimised_metrics)),
+        weights=WeightsPair(base=result.base_weights, optimised=result.optimised_weights, equal=result.equal_weights),
+        metrics=MetricsPair(
+            base=_metrics(result.base_metrics),
+            optimised=_metrics(result.optimised_metrics),
+            equal=_metrics(result.equal_metrics),
+        ),
     )
 
 
 @v1_router.post("/optimisation", response_model=OptimisationResponse)
 def optimisation(body: OptimisationRequest, provider: ProviderDep, settings: SettingsDep) -> OptimisationResponse:
-    """Max-Sharpe weights for the given symbols, and the nine metrics of the current and the optimised portfolio."""
+    """Max-Sharpe weights for the given symbols, and the nine metrics of the current, the optimised and the
+    equal-weight (1/N) portfolio over the same window."""
     return _optimisation_response(run_optimisation(provider, settings, body.symbols, body.weights))
 
 
