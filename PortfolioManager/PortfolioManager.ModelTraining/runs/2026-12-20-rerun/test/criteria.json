@@ -1,0 +1,79 @@
+{
+ "vol_beats_ewma_qlike": {
+  "rule": "QLIKE lower than EWMA, Diebold-Mariano p < 0.05",
+  "passed": true,
+  "detail": {
+   "model": "vol_lgbm_log_vix_cal_garch",
+   "baseline": "vol_ewma",
+   "loss": "qlike",
+   "dates": 318,
+   "mean_diff": -0.12302743606447215,
+   "relative": -0.33850207059418164,
+   "dm_stat": -2.6388852388984327,
+   "p_value": 0.008317913343446781
+  }
+ },
+ "vol_not_worse_than_garch": {
+  "rule": "not significantly worse than GARCH at 5%",
+  "passed": true,
+  "detail": {
+   "model": "vol_lgbm_log_vix_cal_garch",
+   "baseline": "vol_garch",
+   "loss": "qlike",
+   "dates": 318,
+   "mean_diff": -0.0327191268895316,
+   "relative": -0.11981759890639235,
+   "dm_stat": -6.383408618553589,
+   "p_value": 1.7318901868179637e-10
+  }
+ },
+ "var_coverage": {
+  "rule": "breaches 4-6% over the test; in crisis years no more often than historical VaR 252",
+  "passed": true,
+  "detail": {
+   "breach_rate": 0.050721641453410155,
+   "crisis_model": 0.058939667335216,
+   "crisis_hist252": 0.07069304717192042,
+   "crisis_years": [
+    2001,
+    2002,
+    2008,
+    2009,
+    2020,
+    2022
+   ]
+  }
+ },
+ "mdd_beats_hist": {
+  "rule": "MAE lower than the drawdown of the last H days, Diebold-Mariano p < 0.05",
+  "passed": true,
+  "detail": {
+   "model": "mdd_lgbm_vix",
+   "baseline": "mdd_hist",
+   "loss": "ae",
+   "dates": 318,
+   "mean_diff": -0.013676747391765233,
+   "relative": -0.20708451905681213,
+   "dm_stat": -9.397678963043834,
+   "p_value": 0.0
+  }
+ },
+ "intervals_80": {
+  "rule": "80% intervals contain the actual value 75-85% of the time",
+  "passed": true,
+  "detail": {
+   "vol": 0.7742047135080709,
+   "var95": 0.7774141782826217,
+   "mdd": 0.8005726692048708
+  }
+ },
+ "portfolio_method": {
+  "rule": "the portfolio volatility method with the lower QLIKE goes into the system",
+  "passed": true,
+  "detail": {
+   "qlike_direct": 0.29690179839530706,
+   "qlike_covariance": 0.3437216201557538,
+   "method_for_system": "direct"
+  }
+ }
+}

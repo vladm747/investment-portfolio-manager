@@ -1,0 +1,6 @@
+{
+ "vol_objective": "log",
+ "vix": false,
+ "garch_blend": true,
+ "var_method": "target"
+}
