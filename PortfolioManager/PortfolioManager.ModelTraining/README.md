@@ -113,7 +113,19 @@ VaR forecast's MAE is 1.7% lower (p 0.040). Without k, VaR fails the 4-6% criter
 
 ## The reference run made again: `runs/2026-12-20-rerun`
 
-RERUN_PLACEHOLDER
+The whole test walk-forward of the reference run made again from prices on 20.12.2026, in a fresh cloud container
+(4 cores, Python 3.13.18, LightGBM 4.7.0, numpy 2.5.4, pandas 2.3.3), on snapshot `8f15ac8f575685c2` checked against
+the manifest:
+
+```bash
+python train.py --mode test --chosen runs/2026-11-15-cloud/validate/chosen.json --out <dir>   # 43.9 min
+python tools/compare_runs.py runs/2026-11-15-cloud <dir>
+```
+
+Result: all 11 Diebold-Mariano tests of thesis table 3.5 come out again (largest difference 7e-15), as do the stock
+volatility metrics of table 3.4 and the VaR breach rates (largest relative difference 1.3e-15); all six success
+criteria pass. All 78,200 forecasts equal the reference log within its rounding (5e-7). The small summaries of this run
+are in `runs/2026-12-20-rerun/test`; `tests/test_reference_run.py` compares them with the reference run.
 
 ## The modes
 

@@ -12,6 +12,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parents[1]
 RUN = HERE / "runs" / "2026-11-15-cloud"
 NO_VIX = HERE / "runs" / "2026-12-20-no-vix"
+RERUN = HERE / "runs" / "2026-12-20-rerun"
 sys.path.insert(0, str(HERE / "tools"))
 
 import ablation  # noqa: E402
@@ -77,3 +78,15 @@ def test_one_date_walkthrough_matches_the_run():
     res = subprocess.run([sys.executable, str(HERE / "tools" / "explain_date.py"), str(RUN), "--date", "2008-09-15"],
                          capture_output=True, text=True, check=True)
     assert "All recomputed values match the run." in res.stdout
+
+
+def test_the_run_made_again_from_prices_gives_table_3_5_back():
+    """runs/2026-12-20-rerun is train.py --mode test run again on the same snapshot: same tests, metrics, criteria."""
+    done = subprocess.run([sys.executable, str(HERE / "tools" / "compare_runs.py"), str(RUN), str(RERUN)],
+                          capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "the two runs agree" in done.stdout
+    ours = json.loads((RERUN / "test" / "criteria.json").read_text())
+    theirs = json.loads((RUN / "test" / "criteria.json").read_text())
+    assert ours.keys() == theirs.keys() and all(c["passed"] for c in ours.values())
+    same(ours, theirs, atol=1e-9)

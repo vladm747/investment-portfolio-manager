@@ -38,10 +38,11 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "tools"))
 
-from risk_model.evaluate import dm_test, point_metrics  # noqa: E402
 from runlog import read_forecasts  # noqa: E402
 from tables import mz_joint  # noqa: E402
 from var_checks import hits_matrix  # noqa: E402
+
+from risk_model.evaluate import dm_test, point_metrics  # noqa: E402
 
 MODEL = "vol_lgbm_log_vix_cal_garch"
 VOL_VARIANTS = {
@@ -59,6 +60,7 @@ def export(reference: Path, run: Path, data: Path, tickers: Path) -> None:
     """<run>/test/forecasts.csv.gz from <run>/test/panel.parquet: the no-VIX columns, the realised volatility, GARCH,
     and breach strings for the no-VIX VaR and for the reference model's VaR before its scale k."""
     from export_run import hit_strings
+
     from risk_model.calibration import future_matrix
     from risk_model.data import load_universe
 
