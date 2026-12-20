@@ -31,6 +31,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 
 from risk_model.evaluate import christoffersen, kupiec  # noqa: E402
+from runlog import read_forecasts  # noqa: E402
 
 METHODS = ("model", "hist252", "system")
 BLOCKS = (6, 12, 24)
@@ -96,7 +97,7 @@ def build(run: Path) -> dict:
     metrics = json.loads((run / "test" / "metrics.json").read_text())
     settings = json.loads((run / "test" / "settings.json").read_text())
     horizon, step = settings["config"]["horizon"], settings["config"]["step"]
-    df = pd.read_csv(run / "test" / "forecasts.csv.gz", parse_dates=["date"], low_memory=False)
+    df = read_forecasts(run)
     test = df[df["date"] >= pd.Timestamp(metrics["test_start"])]
     S = test[test["kind"] == "stock"].reset_index(drop=True)
     P = test[test["kind"] == "test_pf"].reset_index(drop=True)

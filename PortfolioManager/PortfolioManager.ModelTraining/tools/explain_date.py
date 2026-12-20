@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 
 from risk_model.calibration import ANN_DAYS, MIN_DATES, YEARS  # noqa: E402
+from runlog import read_forecasts  # noqa: E402
 
 RAW, CAL, MODEL, VAR = "vol_lgbm_log_vix", "vol_lgbm_log_vix_cal", "vol_lgbm_log_vix_cal_garch", "var_lgbm_target_vix_cal"
 
@@ -44,7 +45,7 @@ def main() -> None:
     run = Path(args.run)
     settings = json.loads((run / "test" / "settings.json").read_text())
     H = settings["config"]["horizon"]
-    df = pd.read_csv(run / "test" / "forecasts.csv.gz", parse_dates=["date"], low_memory=False)
+    df = read_forecasts(run)
     factors = pd.read_csv(run / "test" / "calibration_factors.csv").set_index("t")
     day = df.loc[df["date"] >= pd.Timestamp(args.date), ["t", "date"]].sort_values("t").iloc[0]
     t, date = int(day["t"]), day["date"].date()

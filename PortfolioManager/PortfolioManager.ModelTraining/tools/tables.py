@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 
 from risk_model.evaluate import dm_test, point_metrics, qlike  # noqa: E402
+from runlog import read_forecasts  # noqa: E402
 
 MODEL = "vol_lgbm_log_vix_cal_garch"
 LGBM = "vol_lgbm_log_vix_cal"
@@ -55,7 +56,7 @@ PERIODS = [("2000-01-01", "2009-12-31"), ("2010-01-01", "2019-12-31"), ("2020-01
 def load(run: Path) -> tuple[pd.DataFrame, dict]:
     settings = json.loads((run / "test" / "settings.json").read_text())
     metrics = json.loads((run / "test" / "metrics.json").read_text())
-    df = pd.read_csv(run / "test" / "forecasts.csv.gz", parse_dates=["date"], low_memory=False)
+    df = read_forecasts(run)
     cfg = settings["config"]
     lags = max(0, math.ceil(cfg["horizon"] / cfg["step"]) - 1)
     test = df[df["date"] >= pd.Timestamp(metrics["test_start"])].reset_index(drop=True)
